@@ -91,11 +91,74 @@ ol.steps li { margin: 4px 0; }
 .zone-trip .dayhead { background: #c2410c; color: #fff; }
 .zone-trip .card { background: #fff; }
 .todo { list-style: none; padding: 0; margin: 6px 0; }
-.todo li { padding: 4px 0 4px 0; border-bottom: 1px solid #dbeafe; }
+.todo-hint { font-size: 8.5pt; color: #1e3a8a; margin: 8px 0 2px; }
+.todo li { padding: 0; border-bottom: 1px solid #dbeafe; }
 .todo li:last-child { border-bottom: 0; }
+.todo label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 6px;
+  min-height: 48px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: rgba(30, 74, 122, 0.12);
+}
+.todo input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  margin: 1px 0 0;
+  border: 2px solid #1e4a7a;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+}
+.todo input[type="checkbox"]:checked {
+  background: #1e4a7a;
+  border-color: #1e4a7a;
+}
+.todo input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 7px;
+  width: 6px;
+  height: 12px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.todo input[type="checkbox"]:focus-visible {
+  outline: 2px solid #1e4a7a;
+  outline-offset: 2px;
+}
+.todo .todo-text { flex: 1; }
+.todo li.is-done .todo-text,
+.todo li:has(input:checked) .todo-text {
+  text-decoration: line-through;
+  color: #64748b;
+}
 .todo .done { color: #1e3a8a; }
 .todo .open { }
 .mark { font-weight: 700; margin-left: 6px; }
+@media screen {
+  .todo .mark { display: none; }
+}
+@media print {
+  .todo-hint { display: none; }
+  .todo label { min-height: 0; padding: 4px 0; cursor: default; }
+  .todo input[type="checkbox"] { display: none; }
+  .todo .mark { display: inline; }
+  .todo li.is-done .todo-text,
+  .todo li:has(input:checked) .todo-text {
+    text-decoration: none;
+    color: inherit;
+  }
+}
 
 
 @media screen {
@@ -143,16 +206,17 @@ ol.steps li { margin: 4px 0; }
 <div class="card keep">
   <p class="note">החלק הכחול הוא מה שצריך לסדר עד היציאה. המסלול עצמו, בצבע הכתום, מתחיל ביום שני ב-01:00, בקימה וביציאה המוקדמת לנתב״ג. אפשר לקפוץ אליו מהכפתור למעלה.</p>
   <p class="note">נכון ל-27 בנובמבר 2026:</p>
+  <p class="todo-hint">לחצו על משימה כדי לסמן שהושלמה; הסימון נשמר במכשיר הזה.</p>
   <ul class="todo">
-    <li class="done"><span class="mark">✓</span> Fast Track בחזור מאתונה לשלושתכם, €15. נרכש ב-27.11.</li>
-    <li class="open"><span class="mark">○</span> צ׳ק-אין מקוון להלוך A3929. נפתח שבת 28.11 ב-05:20.</li>
-    <li class="open"><span class="mark">○</span> בחירת מושבים בהלוך. עדיין לא נבחרו.</li>
-    <li class="open"><span class="mark">○</span> הפעלת חבילת פרטנר בקו 052-2649161, מ-30.11 ב-00:00.</li>
-    <li class="open"><span class="mark">○</span> צ׳ק-אין במלון ב-18:00 (נפתח מ-15:00, אין צורך בהודעה על הגעה מאוחרת). טלפון +30 210 325 0100.</li>
-    <li class="open"><span class="mark">○</span> להכין דרכונים, שובר רכב, רישיון ישראלי ובינלאומי, וכרטיס אשראי פיזי.</li>
-    <li class="open"><span class="mark">○</span> לארוז לפי הכבודה: בהלוך מזוודת 23 ק״ג רק לערן; בחזור שלוש מזוודות, שלושה טרולים ושלושה תיקים.</li>
-    <li class="open"><span class="mark">○</span> לשמור בטלפון את מספרי החירום של AIG וביטוח ישיר.</li>
-    <li class="open"><span class="mark">○</span> יציאה מהבית ב-02:00 בדיוק, נסיעה של כ-20 דקות, והגעה לנתב״ג טרמינל 3 ב-02:20.</li>
+    <li class="done" data-task="fast-track"><label><input type="checkbox" checked><span class="mark" aria-hidden="true">✓</span><span class="todo-text">Fast Track בחזור מאתונה לשלושתכם, €15. נרכש ב-27.11.</span></label></li>
+    <li class="open" data-task="checkin-outbound"><label><input type="checkbox"><span class="mark" aria-hidden="true">○</span><span class="todo-text">צ׳ק-אין מקוון להלוך A3929. נפתח שבת 28.11 ב-05:20.</span></label></li>
+    <li class="open" data-task="seats-outbound"><label><input type="checkbox"><span class="mark" aria-hidden="true">○</span><span class="todo-text">בחירת מושבים בהלוך. עדיין לא נבחרו.</span></label></li>
+    <li class="open" data-task="partner"><label><input type="checkbox"><span class="mark" aria-hidden="true">○</span><span class="todo-text">הפעלת חבילת פרטנר בקו 052-2649161, מ-30.11 ב-00:00.</span></label></li>
+    <li class="open" data-task="hotel-checkin"><label><input type="checkbox"><span class="mark" aria-hidden="true">○</span><span class="todo-text">צ׳ק-אין במלון ב-18:00 (נפתח מ-15:00, אין צורך בהודעה על הגעה מאוחרת). טלפון +30 210 325 0100.</span></label></li>
+    <li class="open" data-task="documents"><label><input type="checkbox"><span class="mark" aria-hidden="true">○</span><span class="todo-text">להכין דרכונים, שובר רכב, רישיון ישראלי ובינלאומי, וכרטיס אשראי פיזי.</span></label></li>
+    <li class="open" data-task="baggage"><label><input type="checkbox"><span class="mark" aria-hidden="true">○</span><span class="todo-text">לארוז לפי הכבודה: בהלוך מזוודת 23 ק״ג רק לערן; בחזור שלוש מזוודות, שלושה טרולים ושלושה תיקים.</span></label></li>
+    <li class="open" data-task="emergency"><label><input type="checkbox"><span class="mark" aria-hidden="true">○</span><span class="todo-text">לשמור בטלפון את מספרי החירום של AIG וביטוח ישיר.</span></label></li>
+    <li class="open" data-task="depart-home"><label><input type="checkbox"><span class="mark" aria-hidden="true">○</span><span class="todo-text">יציאה מהבית ב-02:00 בדיוק, נסיעה של כ-20 דקות, והגעה לנתב״ג טרמינל 3 ב-02:20.</span></label></li>
   </ul>
   <p class="note">בלאק פריידי הרשמי ביוון הוא שישי 27.11, ובשני 30.11 יש Cyber Monday. באאוטלט דיזיינר ימי המבצע נמשכים מ-20 עד 30 בנובמבר, והחנויות פתוחות בימי חול 10:00–21:00. ברשתות אחרות, כולל The Mall Athens והחנויות בפיריאוס, כל רשת קובעת לעצמה, ויכול להיות שההנחות כבר לא יהיו בתוקף ב-30.11. לכן ריכזתי את הקניות ליום שני, ונראה איך מתקדמים משם.</p>
 </div>
@@ -613,5 +677,38 @@ ol.steps li { margin: 4px 0; }
 
 </div>
 <p class="footer">הופק מחדש ב-27 בנובמבר 2026, עם שני צבעים (כחול להנחיות לפני הטיול, כתום למסלול מיום שני), קיצורי דרך פנימיים, וריכוז הקניות ל-30.11. המקורות: תיבת Outlook sanegor@outlook.co.il, שוברים ואישורי הזמנה, מפרט פוליסות, רשימת המפות השמורה, אתר איליה ארמו, אתר ג׳מבו וגוגל מפות. תמונות: האקרופוליס ומדרגות מניסיקלאוס מאת Jakub Hałun, CC BY 4.0. המסמך הוא סיכום לקריאה בלבד; המסמכים המקוריים של הספקים הם הקובעים. שעות, מחירים ותורים יכולים להשתנות. יציאה מהבית ב-02:00 ביום שני, לפי נסיעה של כ-20 דקות לנתב״ג, והגעה לטרמינל 3 ב-02:20. זמני הקניות קוצרו, ובפיריאוס הסדר הוא לידל, אחר כך LC Waikiki, ובסוף Factory Outlet; הגעה למלון ב-18:00, ואחר כך הליכה לזארה ולשדרת המותגים.</p>
+
+<script>
+(function () {
+  var KEY = "athens-trip-pretrip-todo-v1";
+  var list = document.querySelector("ul.todo");
+  if (!list) return;
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
+  function apply(li, on) {
+    var cb = li.querySelector("input[type=checkbox]");
+    if (cb) cb.checked = on;
+    li.classList.toggle("is-done", on);
+    li.classList.toggle("done", on);
+    li.classList.toggle("open", !on);
+  }
+  list.querySelectorAll("li[data-task]").forEach(function (li) {
+    var id = li.getAttribute("data-task");
+    var cb = li.querySelector("input[type=checkbox]");
+    if (!cb) return;
+    var initial = li.classList.contains("done") || cb.hasAttribute("checked");
+    var on = Object.prototype.hasOwnProperty.call(saved, id) ? !!saved[id] : initial;
+    apply(li, on);
+    cb.addEventListener("change", function () {
+      apply(li, cb.checked);
+      try {
+        var cur = JSON.parse(localStorage.getItem(KEY) || "{}") || {};
+        cur[id] = cb.checked;
+        localStorage.setItem(KEY, JSON.stringify(cur));
+      } catch (e) {}
+    });
+  });
+})();
+</script>
 </body>
 </html>
