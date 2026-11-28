@@ -157,6 +157,7 @@ ol.steps li { margin: 4px 0; }
   .todo .mark { display: none; }
 }
 @media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .todo-hint { display: none; }
   .todo label { min-height: 0; padding: 4px 0; cursor: default; }
   .todo input[type="checkbox"] { display: none; }
@@ -352,14 +353,12 @@ a.docs-ft.ft-pulse {
 .glance .g-seats { color: #fde68a; }
 .docsbar { position: relative; top: auto; z-index: auto; background: transparent; color: #fff; padding: 4px 10px 10px; margin: 0; border-radius: 0; box-shadow: none; }
 .docsbar .docs-title { display: none; }
-.docsbar .docs-btns,
-.docsbar .docs-ofran {
+.docsbar .docs-btns {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6px;
   align-items: stretch;
 }
-.docsbar .docs-ofran,
 .docsbar .docs-shortcuts { margin-top: 6px; }
 .docsbar .docs-shortcuts {
   display: grid;
@@ -368,8 +367,7 @@ a.docs-ft.ft-pulse {
 }
 .docsbar .docs-btns a,
 .docsbar .docs-shortcuts a,
-.docsbar .docs-shortcuts button.docs-phones,
-.docsbar .docs-ofran a {
+.docsbar .docs-shortcuts button.docs-phones {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -392,8 +390,6 @@ a.docs-ft.ft-pulse {
 .docsbar .docs-shortcuts a.docs-plan { background: #c2410c; color: #fff; }
 .docsbar .docs-shortcuts button.docs-phones { background: #0f766e; color: #fff; }
 .docsbar .docs-shortcuts button.docs-phones[aria-expanded="true"] { box-shadow: inset 0 0 0 2px #fff; }
-.docsbar .docs-ofran a { background: #1e4a7a; color: #fff; border: 1px solid #93c5fd; grid-column: 1 / -1; }
-.docsbar .docs-ofran-note { display: none; }
 .phones-panel {
   display: none;
   margin-top: 8px;
@@ -478,6 +474,44 @@ details.acc[open] > summary { border-bottom: 1px solid #e2e8f0; background: #f8f
 .zone-trip details.acc-day > summary { background: #c2410c; color: #fff; }
 .zone-trip details.acc-day[open] > summary { background: #9a3412; color: #fff; border-bottom-color: #7c2d12; }
 .zone-trip details.acc-day > summary::after { color: #fed7aa; }
+
+/* Distinct soft colors for each itinerary day */
+.zone-trip details.acc-day.day-30 { background: #fff6ef; border-color: #e8b48a; }
+.zone-trip details.acc-day.day-30 > summary { background: #c15f2a; color: #fff; }
+.zone-trip details.acc-day.day-30[open] > summary { background: #9a4a1f; color: #fff; border-bottom-color: #7a3a18; }
+.zone-trip details.acc-day.day-30 > summary::after { color: #ffe0c8; }
+.zone-trip details.acc-day.day-30 .acc-body { background: #fffaf6; }
+.zone-trip details.acc-day.day-30 .when { color: #9a4a1f; }
+.zone-trip .dayhead.day-30 { background: #c15f2a; color: #fff; }
+.zone-trip .dayhead.day-30 + .card { background: #fffaf6; border-color: #e8b48a; }
+
+.zone-trip details.acc-day.day-01 { background: #eef8f2; border-color: #8fc9a8; }
+.zone-trip details.acc-day.day-01 > summary { background: #2f7d5b; color: #fff; }
+.zone-trip details.acc-day.day-01[open] > summary { background: #24634a; color: #fff; border-bottom-color: #1b4d3a; }
+.zone-trip details.acc-day.day-01 > summary::after { color: #cdeadb; }
+.zone-trip details.acc-day.day-01 .acc-body { background: #f6fbf8; }
+.zone-trip details.acc-day.day-01 .when { color: #24634a; }
+.zone-trip .dayhead.day-01 { background: #2f7d5b; color: #fff; }
+.zone-trip .dayhead.day-01 + .card { background: #f6fbf8; border-color: #8fc9a8; }
+
+.zone-trip details.acc-day.day-02 { background: #f3f0fb; border-color: #c5b6e8; }
+.zone-trip details.acc-day.day-02 > summary { background: #5b4a9a; color: #fff; }
+.zone-trip details.acc-day.day-02[open] > summary { background: #47387a; color: #fff; border-bottom-color: #382c61; }
+.zone-trip details.acc-day.day-02 > summary::after { color: #e4dcf6; }
+.zone-trip details.acc-day.day-02 .acc-body { background: #f8f6fc; }
+.zone-trip details.acc-day.day-02 .when { color: #47387a; }
+.zone-trip .dayhead.day-02 { background: #5b4a9a; color: #fff; }
+.zone-trip .dayhead.day-02 + .card { background: #f8f6fc; border-color: #c5b6e8; }
+
+.zone-trip details.acc-day.day-03 { background: #eef6fb; border-color: #8fb8d6; }
+.zone-trip details.acc-day.day-03 > summary { background: #2b6f99; color: #fff; }
+.zone-trip details.acc-day.day-03[open] > summary { background: #215677; color: #fff; border-bottom-color: #1a455f; }
+.zone-trip details.acc-day.day-03 > summary::after { color: #d4e8f5; }
+.zone-trip details.acc-day.day-03 .acc-body { background: #f5fafd; }
+.zone-trip details.acc-day.day-03 .when { color: #215677; }
+.zone-trip .dayhead.day-03 { background: #2b6f99; color: #fff; }
+.zone-trip .dayhead.day-03 + .card { background: #f5fafd; border-color: #8fb8d6; }
+
 details.acc .acc-body { padding: 12px 12px 14px; font-size: 18px; line-height: 1.6; text-align: right; }
 details.acc .acc-body > .section-title,
 details.acc .acc-body > .dayhead { display: none; }
@@ -599,10 +633,6 @@ details.acc .acc-body > .dayhead { display: none; }
   <div class="docs-shortcuts">
     <a class="docs-plan" href="#trip-start">📅 תוכנית הטיול</a>
     <button type="button" class="docs-phones" aria-expanded="false" aria-controls="phones-panel">📞 טלפונים חשובים</button>
-  </div>
-  <div class="docs-ofran">
-    <a href="https://ofran.co.il/info/car-rental-pick-up" target="_blank" rel="noopener noreferrer">טיפים לאיסוף הרכב</a>
-    <span class="docs-ofran-note">אם ניתן לבצע צ׳ק-אין אונליין להשכרה, הקישור וההנחיות יגיעו במייל ל-<span class="ltr">sanegor@outlook.co.il</span> (נכון ל-28.11 טרם הגיע).</span>
   </div>
   <!--
     Phone sources (verified 28.11.2026):
@@ -1197,10 +1227,10 @@ details.acc .acc-body > .dayhead { display: none; }
 <p class="jump-mini"><a class="jump-pre" href="#pretrip">חזרה להנחיות לפני הטיול</a> · <a class="jump-trip" href="#trip-start">לתחילת המסלול, יום שני</a></p>
 </div>
 </details>
-<details class="acc acc-trip acc-day" id="trip-start">
+<details class="acc acc-trip acc-day day-30" id="trip-start">
 <summary>יום שני, 30 בנובמבר · יציאה מוקדמת ויום קניות</summary>
 <div class="acc-body">
-<h2 class="dayhead" id="trip-start">יום שני, 30 בנובמבר · יציאה מוקדמת ויום קניות</h2>
+<h2 class="dayhead day-30" id="trip-start">יום שני, 30 בנובמבר · יציאה מוקדמת ויום קניות</h2>
 <div class="card">
   <p class="note">כאן מתחיל המסלול. זה יום ארוך אחרי קימה ב-01:00. סדר העדיפות: קודם אאוטלט דיזיינר, שבו הבלאק פריידי נמשך עד 30.11, כולל סופר וג׳מבו; אחר כך The Mall Athens בדרך לכיוון העיר; אחר כך פיריאוס, בסדר גאוגרפי לכיוון המרכז: קודם לידל ברנטיס, אחר כך LC Waikiki, ובסוף Factory Outlet ב-<span class="ltr" dir="ltr">Pireos 76, Piraeus 185 47, Greece</span>, הקרוב ביותר למרכז. משם נסיעה של כ-20 דקות לאורך <span class="ltr" dir="ltr">Pireos</span> למלון, הגעה ב-18:00. אחרי הצ׳ק-אין הולכים ברגל לזארה ולשדרת המותגים ב-<span class="ltr" dir="ltr">Voukourestiou</span>, שפתוחות <span class="ltr" dir="ltr">until 21:00</span>. אם נגמר הכוח, משלימים ביום שלישי או רביעי. בלאק פריידי הרשמי היה ב-27.11, וב-30.11 יש Cyber Monday; ברשתות מחוץ לאאוטלט ההנחות לא אומתו עד סוף היום.</p>
   <div class="slot"><div class="when">01:00</div><div><span class="kind">בוקר</span><strong>קימה בישראל</strong><div class="note">בשביל טיסת 05:20 מנתב״ג. השעה לפי שעון ישראל, זהה לשעון אתונה.</div></div></div>
@@ -1228,10 +1258,10 @@ details.acc .acc-body > .dayhead { display: none; }
 </div>
 </div>
 </details>
-<details class="acc acc-trip acc-day" id="day-2026-12-01">
+<details class="acc acc-trip acc-day day-01" id="day-2026-12-01">
 <summary>יום שלישי, 1 בדצמבר · מדרגות ומזון במרכז</summary>
 <div class="acc-body">
-<h2 class="dayhead">יום שלישי, 1 בדצמבר · מדרגות ומזון במרכז</h2>
+<h2 class="dayhead day-01">יום שלישי, 1 בדצמבר · מדרגות ומזון במרכז</h2>
 <div class="card">
   <p class="jump-mini"><a class="jump-pre" href="#pretrip">חזרה להנחיות לפני הטיול</a> · <a class="jump-trip" href="#trip-start">לתחילת המסלול, יום שני</a></p>
   <p class="note">הרכב נשאר בחניה של המלון. ארוחת הבוקר במלון: בופה אמריקאי, <span class="ltr" dir="ltr">Mon–Fri 07:00–10:30</span>, לפי אתר איליה ארמו. מיקום חדר הארוחה המדויק לא צוין באתר; כדאי לשאול בקבלה. הצ׳ק-אין לטיסת החזור נפתח היום בשעה 16:10. אם לא הסתיימו ביום שני הקניות בזארה ובשדרת המותגים, אפשר להשלים אותן ברגל.</p>
@@ -1250,10 +1280,10 @@ details.acc .acc-body > .dayhead { display: none; }
 </div>
 </div>
 </details>
-<details class="acc acc-trip acc-day" id="day-2026-12-02">
+<details class="acc acc-trip acc-day day-02" id="day-2026-12-02">
 <summary>יום רביעי, 2 בדצמבר · המשך לפי הצורך</summary>
 <div class="acc-body">
-<h2 class="dayhead">יום רביעי, 2 בדצמבר · המשך לפי הצורך</h2>
+<h2 class="dayhead day-02">יום רביעי, 2 בדצמבר · המשך לפי הצורך</h2>
 <div class="card">
   <p class="jump-mini"><a class="jump-pre" href="#pretrip">חזרה להנחיות לפני הטיול</a> · <a class="jump-trip" href="#trip-start">לתחילת המסלול, יום שני</a></p>
   <p class="note">יום קל יותר במרכז, אחרי יום הקניות של שני. אם נשארו קניות מיום שני ב-The Mall Athens או בפיריאוס, זה היום להשלים אותן ברכב. אחרת נשארים במרכז למזון ולמנוחה. אגם ווליאגמני הוסר מהתוכנית.</p>
@@ -1266,10 +1296,10 @@ details.acc .acc-body > .dayhead { display: none; }
 </div>
 </div>
 </details>
-<details class="acc acc-trip acc-day" id="day-2026-12-03">
+<details class="acc acc-trip acc-day day-03" id="day-2026-12-03">
 <summary>יום חמישי, 3 בדצמבר · יציאה</summary>
 <div class="acc-body">
-<h2 class="dayhead">יום חמישי, 3 בדצמבר · יציאה</h2>
+<h2 class="dayhead day-03">יום חמישי, 3 בדצמבר · יציאה</h2>
 <div class="card">
   <p class="jump-mini"><a class="jump-pre" href="#pretrip">חזרה להנחיות לפני הטיול</a> · <a class="jump-trip" href="#trip-start">לתחילת המסלול, יום שני</a></p>
   <p class="note">יום צפוף: צ׳ק-אאוט עד 11:00, החזרת הרכב עד 13:00, טיסה ב-16:10. ארוחת בוקר במלון עד 10:30. לא להוסיף עצירות בדרך לשדה.</p>
