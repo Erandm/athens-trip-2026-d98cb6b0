@@ -392,7 +392,7 @@ a.docs-ft.ft-pulse {
 .docsbar .docs-shortcuts a.docs-plan { background: #c2410c; color: #fff; }
 .docsbar .docs-shortcuts button.docs-phones { background: #0f766e; color: #fff; }
 .docsbar .docs-shortcuts button.docs-phones[aria-expanded="true"] { box-shadow: inset 0 0 0 2px #fff; }
-.docsbar .docs-ofran a { background: #1e4a7a; color: #fff; border: 1px solid #93c5fd; }
+.docsbar .docs-ofran a { background: #1e4a7a; color: #fff; border: 1px solid #93c5fd; grid-column: 1 / -1; }
 .docsbar .docs-ofran-note { display: none; }
 .phones-panel {
   display: none;
@@ -450,6 +450,7 @@ a.docs-ft.ft-pulse {
 .warn-top { margin: 0 0 8px; padding: 10px 12px; font-size: 16px; line-height: 1.5; }
 
 details.acc { border: 1px solid #cbd5e1; border-radius: 8px; margin: 0 0 6px; background: #fff; overflow: hidden; scroll-margin-top: calc(var(--drawer-h, 80px) + 12px); }
+#avance-how { scroll-margin-top: calc(var(--drawer-h, 80px) + 12px); }
 .zone-pre details.acc { border-color: #93c5fd; }
 .zone-trip details.acc { border-color: #fdba74; }
 details.acc > summary {
@@ -600,7 +601,6 @@ details.acc .acc-body > .dayhead { display: none; }
     <button type="button" class="docs-phones" aria-expanded="false" aria-controls="phones-panel">📞 טלפונים חשובים</button>
   </div>
   <div class="docs-ofran">
-    <a href="https://hwt.io/u/Suve0KDHvek" target="_blank" rel="noopener noreferrer">ווטסאפ לאופרן (בשעות הפעילות)</a>
     <a href="https://ofran.co.il/info/car-rental-pick-up" target="_blank" rel="noopener noreferrer">טיפים לאיסוף הרכב</a>
     <span class="docs-ofran-note">אם ניתן לבצע צ׳ק-אין אונליין להשכרה, הקישור וההנחיות יגיעו במייל ל-<span class="ltr">sanegor@outlook.co.il</span> (נכון ל-28.11 טרם הגיע).</span>
   </div>
@@ -686,8 +686,11 @@ details.acc .acc-body > .dayhead { display: none; }
         </span>
       </li>
       <li>
-        <span class="ph-name">Avance בשדה אתונה</span>
-        <span class="ph-actions"><a class="ph-tel ltr" dir="ltr" href="tel:+302103533088">+30 210 353 3088</a></span>
+        <span class="ph-name">Avance בשדה אתונה · דלפק בהגעות, Exit 4</span>
+        <span class="ph-actions">
+          <a class="ph-tel ltr" dir="ltr" href="tel:+302103533088">+30 210 353 3088</a>
+          <a href="#avance-how">הגעה</a>
+        </span>
       </li>
     </ul>
     <h3>מלון וביטוח</h3>
@@ -989,7 +992,7 @@ details.acc .acc-body > .dayhead { display: none; }
 </div>
 </div>
 </details>
-<details class="acc acc-pre">
+<details class="acc acc-pre" id="car-rental">
 <summary>השכרת רכב · אופרן / Avance, הזמנה 35587815</summary>
 <div class="acc-body">
 <h2 class="section-title">השכרת רכב · אופרן / Avance, הזמנה 35587815</h2>
@@ -1015,6 +1018,17 @@ details.acc .acc-body > .dayhead { display: none; }
     </div>
   </div>
   <p class="note">קשר לאופרן: <a href="https://hwt.io/u/Suve0KDHvek" target="_blank" rel="noopener noreferrer">ווטסאפ לאופרן (בשעות הפעילות)</a> · <a href="https://ofran.co.il/info/car-rental-pick-up" target="_blank" rel="noopener noreferrer">טיפים לאיסוף הרכב</a>. אם ניתן לבצע צ׳ק-אין אונליין להשכרה, הקישור וההנחיות יגיעו במייל ל-<span class="ltr">sanegor@outlook.co.il</span> (נכון ל-28.11 טרם הגיע).</p>
+  <h3 id="avance-how">איך מגיעים ל-Avance</h3>
+  <p class="note">הדלפק נמצא בתוך הטרמינל הראשי, באולם ההגעות (<span class="ltr" dir="ltr">Arrivals, Level 0</span>), באזור <span class="ltr" dir="ltr">All Users Area</span> ליד <span class="ltr" dir="ltr">Exit 4</span>. אין שאטל ואין פגישת קבלה בנתב היציאה; מגיעים ברגל לדלפק. כך כתוב באתר הרשמי של שדה אתונה (<span class="ltr">aia.gr</span>) ובאתר Avance.</p>
+  <ol class="steps">
+    <li>אחרי הנחיתה בטיסה <span class="ltr">A3929</span> (בערך 07:30), הולכים לפי השילוט <span class="ltr">Arrivals</span> בטרמינל הראשי, קומת ההגעות.</li>
+    <li>ישראל אינה בשנגן, לכן עוברים קודם ביקורת דרכונים (<span class="ltr">Passport Control</span>), אחר כך לאולם המזוודות (<span class="ltr">Baggage Reclaim</span>) לפי המסכים, ואם צריך — למכס (<span class="ltr">Customs</span>).</li>
+    <li>יוצאים לאולם הציבורי <span class="ltr">Arrivals / All Users Area</span>. טיסות מחוץ לשנגן יוצאות ב-<span class="ltr">Area A</span>, בין <span class="ltr">Exit 1</span> ל-<span class="ltr">Exit 2</span> (כך באתר השדה).</li>
+    <li>משם הולכים לאורך האולם לכיוון <span class="ltr">Exit 4</span>, לפי השילוט <span class="ltr">Car Rental</span> / Ενοικιάσεις Αυτοκινήτων. הדלפק של Avance נמצא שם, ליד דלפקי ההשכרה האחרים.</li>
+    <li>בדלפק מציגים את שובר אופרן (הזמנה <span class="ltr">35587815</span>, אישור ספק <span class="ltr">8XC1CF</span>), דרכון, רישיון ישראלי ובינלאומי, וכרטיס אשראי פיזי.</li>
+    <li>אחרי החתימה על החוזה הולכים למגרש שבו מוסרים את הרכב, לפי שילוט <span class="ltr">Car Rental</span> ולהנחיית הנציג. זה מגרש סמוך מחוץ לטרמינל, ברגל ובלי שאטל. נוסעים מדווחים על הליכה של כמה מאות מטרים; Avance עצמה לא מפרסמת מרחק מדויק, לכן כדאי לבקש מהנציג הכוונה. לפני היציאה מצלמים את הרכב ובודקים דלק ושריטות.</li>
+  </ol>
+  <p class="note">אם לא מוצאים את הדלפק, מתקשרים ל-<a class="ltr" dir="ltr" href="tel:+302103533088">+30 210 353 3088</a> (המספר שעל השובר, באתר השדה ובאתר Avance). באתר Avance מופיע גם נייד: <a class="ltr" dir="ltr" href="tel:+306943550004">+30 694 355 0004</a>.</p>
   <h3>מסמכי חובה לאיסוף הרכב</h3>
   <p class="note">על כל נהג להציג בתחנת ההשכרה:</p>
   <ul>
@@ -1194,7 +1208,7 @@ details.acc .acc-body > .dayhead { display: none; }
   <div class="slot"><div class="when">02:20</div><div><span class="kind">שדה</span><strong>הגעה לנתב״ג, טרמינל 3</strong> · <a class="map" href="https://www.google.com/maps/search/?api=1&query=Ben%20Gurion%20Airport%20Terminal%203">מפה</a><div class="note">הצ׳ק-אין להלוך הושלם. מסירת מזוודות עד 04:20, עלייה למטוס ב-04:30, קבוצה 5. מושבים 28A–28C.</div></div></div>
   <div class="slot"><div class="when">05:20</div><div><strong>המראה מנתב״ג, טרמינל 3</strong> · <a class="map" href="https://www.google.com/maps/search/?api=1&query=Ben%20Gurion%20Airport%20Terminal%203">מפה</a><div class="note">טיסת A3929, תעריף Light. מושבים: שילה 28A, יהלי 28B, ערן 28C.</div></div></div>
   <div class="slot"><div class="when">07:30</div><div><span class="kind">הגעה</span><strong>נחיתה בשדה התעופה של אתונה</strong> · <a class="map" href="https://www.google.com/maps/search/?api=1&query=Athens%20International%20Airport%20Eleftherios%20Venizelos&query_place_id=ChIJYVzn2RqQoRQRqrPuCt8Vsjg">מפה</a><div class="note"><span class="ltr" dir="ltr">Eleftherios Venizelos Airport, Spata, Greece</span>.</div></div></div>
-  <div class="slot"><div class="when">08:30</div><div><span class="kind">רכב</span><strong>איסוף הרכב ב-Avance</strong> · <a class="map" href="https://www.google.com/maps/search/?api=1&query=Avance%20car%20rental%20Athens%20International%20Airport&query_place_id=ChIJvSWm6KCRoRQRkISXmvIv_HU">מפה</a><div class="note">ליד הטרמינל, <span class="ltr" dir="ltr">Attiki Odos, Spata 190 04, Greece</span>, טלפון +30 210 353 3088, <span class="ltr" dir="ltr">Daily 00:00–23:59</span>. להביא שובר, רישיון ישראלי ובינלאומי, דרכון וכרטיס אשראי פיזי. אישור ספק 8XC1CF. משם נסיעה ישירה לאאוטלט, כ-10 דקות.</div></div></div>
+  <div class="slot"><div class="when">08:30</div><div><span class="kind">רכב</span><strong>איסוף הרכב ב-Avance</strong> · <a class="map" href="https://www.google.com/maps/search/?api=1&query=Avance%20car%20rental%20Athens%20International%20Airport&query_place_id=ChIJvSWm6KCRoRQRkISXmvIv_HU">מפה</a><div class="note">דלפק באולם ההגעות ליד <span class="ltr" dir="ltr">Exit 4</span>, בלי שאטל. <a href="#avance-how">הנחיות הגעה מפורטות</a>. טלפון <span class="ltr nowrap">+30 210 353 3088</span>, <span class="ltr" dir="ltr">Daily 00:00–23:59</span>. להביא שובר, רישיון ישראלי ובינלאומי, דרכון וכרטיס אשראי פיזי. אישור ספק 8XC1CF. משם נסיעה ישירה לאאוטלט, כ-10 דקות.</div></div></div>
   <div class="slot"><div class="when">09:00</div><div><span class="kind">אוכל</span><strong>קפה או ארוחת בוקר באאוטלט</strong> · <a class="map" href="https://www.google.com/maps/search/?api=1&query=Designer%20Outlet%20Athens&query_place_id=ChIJ9aMV74eaoRQR0nxufQah0ig">מפה</a><div class="note">בתי הקפה ב-Designer Outlet <span class="ltr" dir="ltr">from 09:00</span>, לפי האתר הרשמי. החנויות <span class="ltr" dir="ltr">open from 10:00</span>.</div></div></div>
   <div class="slot"><div class="when">10:00</div><div><span class="kind">קניות</span><strong>Designer Outlet Athens (אאוטלט דיזיינר)</strong> · <a class="map" href="https://www.google.com/maps/search/?api=1&query=Designer%20Outlet%20Athens&query_place_id=ChIJ9aMV74eaoRQR0nxufQah0ig">מפה</a><div class="note">יום אחרון של ימי הבלאק פריידי באאוטלט, 20–30.11. <span class="ltr" dir="ltr">Oikodomiko Tetragono E71, Spata 190 04, Greece</span>. <span class="ltr" dir="ltr">Daily 10:00–21:00</span>, דירוג 4.5. יש במרכז גם חנות מזוודות. קניות באאוטלט עד 11:45, שעה ו-45 דקות. אחר כך סופר וג׳מבו הצמודים, באותו מתחם <span class="ltr" dir="ltr">E71 / Smart Park</span>.</div></div></div>
   <div class="slot"><div class="when">11:45</div><div><span class="kind">קניות</span><strong>סופר: סקלאבניטיס ב-Smart Park</strong> · <a class="map" href="https://www.google.com/maps/search/?api=1&query=Sklavenitis%20Smart%20Park%20Spata&query_place_id=ChIJfzJfLvqaoRQRGpK4fw_kJ9Q">מפה</a><div class="note">הסופר הקרוב לאאוטלט, באותו מתחם <span class="ltr" dir="ltr">Smart Park, Poulaki, Spata 190 04, Greece</span>, הליכה קצרה. עד 12:15. <span class="ltr" dir="ltr">Mon–Fri 08:00–21:00</span>.</div></div></div>
@@ -1599,6 +1613,26 @@ details.acc .acc-body > .dayhead { display: none; }
     panel.classList.toggle("is-open", open);
     btn.setAttribute("aria-expanded", open ? "true" : "false");
     window.dispatchEvent(new Event("resize"));
+  });
+})();
+(function () {
+  function goToAvance(ev) {
+    if (ev) ev.preventDefault();
+    var target = document.getElementById("avance-how");
+    var box = document.getElementById("car-rental");
+    if (box) box.open = true;
+    if (!target) return;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        var drawer = document.getElementById("top-drawer");
+        var offset = (drawer ? drawer.offsetHeight : 80) + 8;
+        var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      });
+    });
+  }
+  document.querySelectorAll('a[href="#avance-how"]').forEach(function (a) {
+    a.addEventListener("click", goToAvance);
   });
 })();
 </script>
