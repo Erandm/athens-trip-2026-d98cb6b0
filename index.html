@@ -352,12 +352,100 @@ a.docs-ft.ft-pulse {
 .glance .g-seats { color: #fde68a; }
 .docsbar { position: relative; top: auto; z-index: auto; background: transparent; color: #fff; padding: 4px 10px 10px; margin: 0; border-radius: 0; box-shadow: none; }
 .docsbar .docs-title { display: none; }
-.docsbar .docs-btns { display: flex; flex-wrap: wrap; gap: 6px; }
-.docsbar a { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 44px; padding: 8px 10px; border-radius: 8px; background: #fff; color: #0f2a44; font-weight: 700; font-size: 16px; text-decoration: none; line-height: 1.3; flex: 1 1 30%; -webkit-tap-highlight-color: rgba(255,255,255,.2); }
-.docsbar a.docs-bp { background: #f59e0b; color: #1c1917; flex: 1 1 100%; min-height: 44px; font-size: 16px; grid-column: auto; }
-.docsbar .docs-ofran { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: stretch; }
-.docsbar .docs-ofran a { min-height: 44px; padding: 8px 10px; font-size: 16px; background: #1e4a7a; color: #fff; border: 1px solid #93c5fd; flex: 1 1 auto; }
+.docsbar .docs-btns,
+.docsbar .docs-ofran {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  align-items: stretch;
+}
+.docsbar .docs-ofran,
+.docsbar .docs-shortcuts { margin-top: 6px; }
+.docsbar .docs-shortcuts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.docsbar .docs-btns a,
+.docsbar .docs-shortcuts a,
+.docsbar .docs-shortcuts button.docs-phones,
+.docsbar .docs-ofran a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fff;
+  color: #0f2a44;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  line-height: 1.3;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: rgba(255,255,255,.2);
+}
+.docsbar a.docs-bp { grid-column: 1 / -1; background: #f59e0b; color: #1c1917; }
+.docsbar .docs-shortcuts a.docs-plan { background: #c2410c; color: #fff; }
+.docsbar .docs-shortcuts button.docs-phones { background: #0f766e; color: #fff; }
+.docsbar .docs-shortcuts button.docs-phones[aria-expanded="true"] { box-shadow: inset 0 0 0 2px #fff; }
+.docsbar .docs-ofran a { background: #1e4a7a; color: #fff; border: 1px solid #93c5fd; }
 .docsbar .docs-ofran-note { display: none; }
+.phones-panel {
+  display: none;
+  margin-top: 8px;
+  padding: 8px 8px 10px;
+  background: rgba(255,255,255,.1);
+  border-radius: 8px;
+  max-height: min(46vh, 440px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+.phones-panel.is-open { display: block; }
+.phones-panel h3 {
+  margin: 10px 4px 6px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #fde68a;
+  text-align: right;
+}
+.phones-panel h3:first-child { margin-top: 2px; }
+.phones-panel ul { list-style: none; padding: 0; margin: 0; }
+.phones-panel li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 8px;
+  padding: 8px 4px;
+  border-bottom: 1px solid rgba(255,255,255,.16);
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: right;
+}
+.phones-panel li:last-child { border-bottom: 0; }
+.phones-panel .ph-name { font-weight: 700; color: #fff; flex: 1 1 8rem; }
+.phones-panel .ph-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.phones-panel .ph-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1.2;
+  background: #fff;
+  color: #0f2a44;
+}
+.phones-panel .ph-actions a.ph-wa { background: #128c7e; color: #fff; }
 
 .warn-top { margin: 0 0 8px; padding: 10px 12px; font-size: 16px; line-height: 1.5; }
 
@@ -465,14 +553,13 @@ details.acc .acc-body > .dayhead { display: none; }
 }
 
 @media screen and (min-width: 700px) {
-  .docsbar .docs-btns { flex-wrap: wrap; }
-  .docsbar a, .docsbar a.docs-bp { flex: 1 1 15%; font-size: 16px; }
+  .docsbar .docs-btns { grid-template-columns: 1fr 1fr 1fr; }
 }
 
 .docs-links-page a { color: #0f2a44; font-weight: 600; word-break: break-all; }
 
 @media print {
-  .docsbar, .topstick, .glance, .drawer-handle, .drawer-slim, .ft-badge { display: none !important; }
+  .docsbar, .topstick, .glance, .drawer-handle, .drawer-slim, .ft-badge, .phones-panel { display: none !important; }
   .docs-links-page { page-break-after: always; break-after: page; display: block !important; }
   details.acc { border: 0; margin: 0; background: transparent; overflow: visible; }
   details.acc > summary { display: none !important; }
@@ -508,11 +595,124 @@ details.acc .acc-body > .dayhead { display: none; }
     <a href="https://erandm.github.io/athens-trip-2026-d98cb6b0/docs/k9w3n7q2xm/hotel.pdf" target="_blank" rel="noopener noreferrer">אישור מלון</a>
     <a href="https://erandm.github.io/athens-trip-2026-d98cb6b0/docs/k9w3n7q2xm/insurance.pdf" target="_blank" rel="noopener noreferrer">ביטוח</a>
   </div>
+  <div class="docs-shortcuts">
+    <a class="docs-plan" href="#trip-start">📅 תוכנית הטיול</a>
+    <button type="button" class="docs-phones" aria-expanded="false" aria-controls="phones-panel">📞 טלפונים חשובים</button>
+  </div>
   <div class="docs-ofran">
     <a href="https://hwt.io/u/Suve0KDHvek" target="_blank" rel="noopener noreferrer">ווטסאפ לאופרן (בשעות הפעילות)</a>
     <a href="https://ofran.co.il/info/car-rental-pick-up" target="_blank" rel="noopener noreferrer">טיפים לאיסוף הרכב</a>
     <span class="docs-ofran-note">אם ניתן לבצע צ׳ק-אין אונליין להשכרה, הקישור וההנחיות יגיעו במייל ל-<span class="ltr">sanegor@outlook.co.il</span> (נכון ל-28.11 טרם הגיע).</span>
   </div>
+  <!--
+    Phone sources (verified 28.11.2026):
+    112, 100, 166, 199 — civilprotection.gov.gr (General Secretariat for Civil Protection)
+    1571 tourist police — visitgreece.gr/el/before-you-travel/travel-tips (official GNTO), 24/7
+    Embassy operator +30 210 670 5500; consular +30 210 670 5502 / 5508;
+    emergency WhatsApp +30 694 427 1668 (when embassy closed, WhatsApp only) — embassies.gov.il/greece/en/contacts
+    MFA Situation Center +972-2-5303155, WhatsApp +972-50-507-3969 — gov.il Situation Center
+    Aegean international/mobile +30 210 626 1000; Greece landline 801 11 20000 — en.aegeanair.com/contact/
+    Ofran WhatsApp https://hwt.io/u/Suve0KDHvek — Ofran SMS / trip page
+    Ofran Israel +972-3-7951010 — Ofran confirmation email (tel:97237951010), Sun–Thu 09:00–17:30
+    Avance ATH +30 210 353 3088 — Ofran voucher and trip page
+    Hotel Elia Ermou +30 210 325 0100 — hotel confirmation / trip page
+    AIG IMA +972-3-9191155, WhatsApp +972-54-9940911 — AIG policy / trip page
+    Bituach Yashir medical emergency +972-3-5655999, WhatsApp 053-555-5555 — trip page / policy
+  -->
+  <div id="phones-panel" class="phones-panel">
+    <h3>חירום ביוון</h3>
+    <ul>
+      <li>
+        <span class="ph-name">מספר חירום אירופי</span>
+        <span class="ph-actions"><a class="ph-tel ltr" dir="ltr" href="tel:112">112</a></span>
+      </li>
+      <li>
+        <span class="ph-name">משטרה</span>
+        <span class="ph-actions"><a class="ph-tel ltr" dir="ltr" href="tel:100">100</a></span>
+      </li>
+      <li>
+        <span class="ph-name">אמבולנס, EKAB</span>
+        <span class="ph-actions"><a class="ph-tel ltr" dir="ltr" href="tel:166">166</a></span>
+      </li>
+      <li>
+        <span class="ph-name">כיבוי אש</span>
+        <span class="ph-actions"><a class="ph-tel ltr" dir="ltr" href="tel:199">199</a></span>
+      </li>
+      <li>
+        <span class="ph-name">משטרת תיירות, 24/7</span>
+        <span class="ph-actions"><a class="ph-tel ltr" dir="ltr" href="tel:1571">1571</a></span>
+      </li>
+    </ul>
+    <h3>שגרירות ומשרד החוץ</h3>
+    <ul>
+      <li>
+        <span class="ph-name">שגרירות ישראל באתונה, מרכזייה</span>
+        <span class="ph-actions"><a class="ph-tel ltr" dir="ltr" href="tel:+302106705500">+30 210 670 5500</a></span>
+      </li>
+      <li>
+        <span class="ph-name">מדור קונסולרי</span>
+        <span class="ph-actions">
+          <a class="ph-tel ltr" dir="ltr" href="tel:+302106705502">+30 210 670 5502</a>
+          <a class="ph-tel ltr" dir="ltr" href="tel:+302106705508">+30 210 670 5508</a>
+        </span>
+      </li>
+      <li>
+        <span class="ph-name">קו חירום כשהשגרירות סגורה, וואטסאפ בלבד</span>
+        <span class="ph-actions"><a class="ph-wa ltr" dir="ltr" href="https://wa.me/306944271668" target="_blank" rel="noopener noreferrer">+30 694 427 1668</a></span>
+      </li>
+      <li>
+        <span class="ph-name">מרכז המצב, משרד החוץ, 24/7</span>
+        <span class="ph-actions">
+          <a class="ph-tel ltr" dir="ltr" href="tel:+97225303155">+972-2-5303155</a>
+          <a class="ph-wa ltr" dir="ltr" href="https://wa.me/972505073969" target="_blank" rel="noopener noreferrer">וואטסאפ</a>
+        </span>
+      </li>
+    </ul>
+    <h3>טיסה ורכב</h3>
+    <ul>
+      <li>
+        <span class="ph-name">איג׳יאן, מחו״ל או מנייד</span>
+        <span class="ph-actions"><a class="ph-tel ltr" dir="ltr" href="tel:+302106261000">+30 210 626 1000</a></span>
+      </li>
+      <li>
+        <span class="ph-name">איג׳יאן, קו ביוון</span>
+        <span class="ph-actions"><a class="ph-tel ltr" dir="ltr" href="tel:8011120000">801 11 20000</a></span>
+      </li>
+      <li>
+        <span class="ph-name">אופרן ישראל</span>
+        <span class="ph-actions">
+          <a class="ph-tel ltr" dir="ltr" href="tel:+97237951010">+972-3-7951010</a>
+          <a class="ph-wa" href="https://hwt.io/u/Suve0KDHvek" target="_blank" rel="noopener noreferrer">וואטסאפ</a>
+        </span>
+      </li>
+      <li>
+        <span class="ph-name">Avance בשדה אתונה</span>
+        <span class="ph-actions"><a class="ph-tel ltr" dir="ltr" href="tel:+302103533088">+30 210 353 3088</a></span>
+      </li>
+    </ul>
+    <h3>מלון וביטוח</h3>
+    <ul>
+      <li>
+        <span class="ph-name">מלון אליה ארמו</span>
+        <span class="ph-actions"><a class="ph-tel ltr" dir="ltr" href="tel:+302103250100">+30 210 325 0100</a></span>
+      </li>
+      <li>
+        <span class="ph-name">מוקד סיוע AIG (IMA), 24/7</span>
+        <span class="ph-actions">
+          <a class="ph-tel ltr" dir="ltr" href="tel:+97239191155">+972-3-9191155</a>
+          <a class="ph-wa ltr" dir="ltr" href="https://wa.me/972549940911" target="_blank" rel="noopener noreferrer">וואטסאפ</a>
+        </span>
+      </li>
+      <li>
+        <span class="ph-name">מוקד חירום רפואי, ביטוח ישיר</span>
+        <span class="ph-actions">
+          <a class="ph-tel ltr" dir="ltr" href="tel:+97235655999">+972-3-5655999</a>
+          <a class="ph-wa ltr" dir="ltr" href="https://wa.me/972535555555" target="_blank" rel="noopener noreferrer">וואטסאפ</a>
+        </span>
+      </li>
+    </ul>
+  </div>
+
 </nav>
   </div>
   <button type="button" class="drawer-handle" aria-expanded="false" aria-controls="docs-quick" aria-label="פתיחה וסגירה של חלון המסמכים">
@@ -974,7 +1174,7 @@ details.acc .acc-body > .dayhead { display: none; }
 
 <p class="jump-mini"><a class="jump-trip" href="#trip-start">למסלול: יום שני, יציאה מוקדמת</a></p>
 <div class="zone-trip">
-<details class="acc acc-trip">
+<details class="acc acc-trip" id="trip-plan">
 <summary>תוכנית הטיול, יום ביום</summary>
 <div class="acc-body">
 <h2 class="section-title">תוכנית הטיול, יום ביום</h2>
@@ -1014,7 +1214,7 @@ details.acc .acc-body > .dayhead { display: none; }
 </div>
 </div>
 </details>
-<details class="acc acc-trip acc-day">
+<details class="acc acc-trip acc-day" id="day-2026-12-01">
 <summary>יום שלישי, 1 בדצמבר · מדרגות ומזון במרכז</summary>
 <div class="acc-body">
 <h2 class="dayhead">יום שלישי, 1 בדצמבר · מדרגות ומזון במרכז</h2>
@@ -1036,7 +1236,7 @@ details.acc .acc-body > .dayhead { display: none; }
 </div>
 </div>
 </details>
-<details class="acc acc-trip acc-day">
+<details class="acc acc-trip acc-day" id="day-2026-12-02">
 <summary>יום רביעי, 2 בדצמבר · המשך לפי הצורך</summary>
 <div class="acc-body">
 <h2 class="dayhead">יום רביעי, 2 בדצמבר · המשך לפי הצורך</h2>
@@ -1052,7 +1252,7 @@ details.acc .acc-body > .dayhead { display: none; }
 </div>
 </div>
 </details>
-<details class="acc acc-trip acc-day">
+<details class="acc acc-trip acc-day" id="day-2026-12-03">
 <summary>יום חמישי, 3 בדצמבר · יציאה</summary>
 <div class="acc-body">
 <h2 class="dayhead">יום חמישי, 3 בדצמבר · יציאה</h2>
@@ -1339,6 +1539,66 @@ details.acc .acc-body > .dayhead { display: none; }
       ev.preventDefault();
       applyState(nextState(state), true);
     }
+  });
+})();
+(function () {
+  var DAYS = {
+    "2026-11-30": "trip-start",
+    "2026-12-01": "day-2026-12-01",
+    "2026-12-02": "day-2026-12-02",
+    "2026-12-03": "day-2026-12-03"
+  };
+  var btn = document.querySelector("a.docs-plan");
+  if (!btn) return;
+
+  function todayAthens() {
+    try {
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Europe/Athens",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).format(new Date());
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function targetEl() {
+    var id = DAYS[todayAthens()] || "trip-start";
+    return document.getElementById(id) || document.getElementById("trip-start") || document.getElementById("trip-plan");
+  }
+
+  function scrollToTarget(el) {
+    var drawer = document.getElementById("top-drawer");
+    var offset = (drawer ? drawer.offsetHeight : 80) + 8;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  }
+
+  function goToPlan(ev) {
+    if (ev) ev.preventDefault();
+    var el = targetEl();
+    if (!el) return;
+    if (el.tagName === "DETAILS") el.open = true;
+    var parent = el.closest("details.acc");
+    if (parent) parent.open = true;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { scrollToTarget(el); });
+    });
+  }
+
+  btn.addEventListener("click", goToPlan);
+})();
+(function () {
+  var btn = document.querySelector("button.docs-phones");
+  var panel = document.getElementById("phones-panel");
+  if (!btn || !panel) return;
+  btn.addEventListener("click", function () {
+    var open = !panel.classList.contains("is-open");
+    panel.classList.toggle("is-open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    window.dispatchEvent(new Event("resize"));
   });
 })();
 </script>
