@@ -367,7 +367,8 @@ a.docs-ft.ft-pulse {
 }
 .docsbar .docs-btns a,
 .docsbar .docs-shortcuts a,
-.docsbar .docs-shortcuts button.docs-phones {
+.docsbar .docs-shortcuts button.docs-phones,
+.docsbar .docs-shortcuts button.docs-flights {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -390,6 +391,136 @@ a.docs-ft.ft-pulse {
 .docsbar .docs-shortcuts a.docs-plan { background: #c2410c; color: #fff; }
 .docsbar .docs-shortcuts button.docs-phones { background: #0f766e; color: #fff; }
 .docsbar .docs-shortcuts button.docs-phones[aria-expanded="true"] { box-shadow: inset 0 0 0 2px #fff; }
+.docsbar .docs-shortcuts button.docs-flights { background: #1e3a8a; color: #fff; grid-column: 1 / -1; }
+.docsbar .docs-shortcuts button.docs-flights[aria-expanded="true"] { box-shadow: inset 0 0 0 2px #fff; }
+.flights-panel {
+  display: none;
+  margin-top: 8px;
+  padding: 8px 8px 10px;
+  background: rgba(255,255,255,.1);
+  border-radius: 8px;
+}
+.flights-panel.is-open { display: block; }
+.flights-panel > h3 {
+  margin: 2px 4px 8px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #fde68a;
+}
+.flight-row {
+  background: rgba(15, 23, 42, 0.35);
+  border-radius: 8px;
+  padding: 10px 10px 8px;
+  margin: 0 0 8px;
+}
+.flight-row:last-of-type { margin-bottom: 4px; }
+.flight-row.is-today { box-shadow: inset 0 0 0 2px #fde68a; }
+.flight-row.is-delay { box-shadow: inset 0 0 0 2px #fca5a5; background: rgba(127, 29, 29, 0.45); }
+.flight-row .fl-kicker {
+  font-size: 13px;
+  font-weight: 800;
+  color: #fde68a;
+  margin: 0 0 2px;
+}
+.flight-row .fl-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+}
+.flight-row .fl-code {
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+}
+.flight-row .fl-route,
+.flight-row .fl-sched {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+.flight-row .fl-sched { color: #fde68a; }
+.flight-row .fl-live {
+  margin: 6px 0 0;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #e2e8f0;
+}
+.flight-row .fl-live[data-kind="ok"] { color: #bbf7d0; }
+.flight-row .fl-live[data-kind="done"] { color: #bae6fd; }
+.flight-row .fl-live[data-kind="delay"],
+.flight-row .fl-live[data-kind="delay-mild"] { color: #fecaca; }
+.flight-row .fl-live[data-kind="cancel"] { color: #fecaca; }
+.flight-row .fl-extra {
+  margin: 3px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #cbd5e1;
+  line-height: 1.35;
+}
+.flight-row .fl-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.flight-row .fl-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #fff;
+  color: #0f2a44;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.flights-src {
+  margin: 6px 4px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #cbd5e1;
+  line-height: 1.4;
+}
+.glance-flight {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 0 12px 6px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: rgba(255,255,255,.15);
+}
+.topstick[data-state="compact"] .glance-flight.is-on { display: flex; }
+.glance-flight .gf-label {
+  flex-shrink: 0;
+  background: #93c5fd;
+  color: #0f2a44;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.glance-flight.is-delay .gf-label { background: #fecaca; color: #7f1d1d; }
+.glance-flight .gf-num { color: #fff; }
+.glance-flight .gf-stat { color: #bbf7d0; }
+.glance-flight.is-delay .gf-stat { color: #fecaca; }
 .phones-panel {
   display: none;
   margin-top: 8px;
@@ -719,7 +850,7 @@ details.acc-day .card { overflow: visible; }
   details.acc-day .slot { grid-template-columns: 5.2em 1fr auto; padding: 10px 6px; }
 }
 @media print {
-  .docsbar, .topstick, .glance, .glance-next, .drawer-handle, .drawer-slim, .ft-badge, .phones-panel { display: none !important; }
+  .docsbar, .topstick, .glance, .glance-next, .glance-flight, .drawer-handle, .drawer-slim, .ft-badge, .phones-panel, .flights-panel { display: none !important; }
   .step-check, .slots-done-toggle, .slot-next-tag { display: none !important; }
   .slots-done, .slots-done-wrap, .slots-active, .slots-wrap { display: block !important; }
   .slot.is-done { opacity: 1; }
@@ -756,6 +887,11 @@ details.acc-day .card { overflow: visible; }
       <span class="gn-when"></span>
       <span class="gn-title"></span>
     </button>
+    <button type="button" class="glance-flight" id="glance-flight" hidden>
+      <span class="gf-label">טיסה</span>
+      <span class="gf-num ltr" dir="ltr"></span>
+      <span class="gf-stat"></span>
+    </button>
     <nav class="docsbar" id="docs-quick" aria-label="מסמכים להצגה">
   <div class="docs-title">מסמכים להצגה — לחצו לפתיחה מיידית</div>
   <div class="docs-btns">
@@ -769,6 +905,45 @@ details.acc-day .card { overflow: visible; }
   <div class="docs-shortcuts">
     <a class="docs-plan" href="#trip-start">📅 תוכנית הטיול</a>
     <button type="button" class="docs-phones" aria-expanded="false" aria-controls="phones-panel">📞 טלפונים חשובים</button>
+    <button type="button" class="docs-flights" aria-expanded="false" aria-controls="flights-panel">✈️ מצב טיסות</button>
+  </div>
+  <div id="flights-panel" class="flights-panel">
+    <h3>מצב הטיסות</h3>
+    <article class="flight-row" id="flight-out" data-code="A3929" data-date="2026-11-30">
+      <div class="fl-kicker">הלוך · יום שני 30.11</div>
+      <div class="fl-top">
+        <span class="fl-code ltr" dir="ltr">A3929</span>
+        <span class="fl-route ltr" dir="ltr">TLV → ATH</span>
+        <span class="fl-sched"><span class="ltr" dir="ltr">05:20–07:30</span></span>
+      </div>
+      <div class="fl-live" data-kind="pending">בודק את לוח נתב״ג…</div>
+      <div class="fl-extra"></div>
+      <div class="fl-links">
+        <a href="https://en.aegeanair.com/travel-info/travelling-with-aegean/at-the-airport/flight-status/" target="_blank" rel="noopener noreferrer">איג׳יאן</a>
+        <a href="https://www.flightradar24.com/data/flights/a3929" target="_blank" rel="noopener noreferrer">מעקב חי</a>
+        <a href="https://www.flightaware.com/live/flight/AEE929" target="_blank" rel="noopener noreferrer">FlightAware</a>
+        <a href="https://www.iaa.gov.il/airports/ben-gurion/flight-board/?flightType=departures" target="_blank" rel="noopener noreferrer">לוח נתב״ג</a>
+        <a href="https://www.aia.gr/en/traveler/flight-info/rtfi" target="_blank" rel="noopener noreferrer">לוח אתונה</a>
+      </div>
+    </article>
+    <article class="flight-row" id="flight-ret" data-code="A3926" data-date="2026-12-03">
+      <div class="fl-kicker">חזור · יום חמישי 3.12</div>
+      <div class="fl-top">
+        <span class="fl-code ltr" dir="ltr">A3926</span>
+        <span class="fl-route ltr" dir="ltr">ATH → TLV</span>
+        <span class="fl-sched"><span class="ltr" dir="ltr">16:10–18:10</span></span>
+      </div>
+      <div class="fl-live" data-kind="pending">בודק את לוח נתב״ג…</div>
+      <div class="fl-extra"></div>
+      <div class="fl-links">
+        <a href="https://en.aegeanair.com/travel-info/travelling-with-aegean/at-the-airport/flight-status/" target="_blank" rel="noopener noreferrer">איג׳יאן</a>
+        <a href="https://www.flightradar24.com/data/flights/a3926" target="_blank" rel="noopener noreferrer">מעקב חי</a>
+        <a href="https://www.flightaware.com/live/flight/AEE926" target="_blank" rel="noopener noreferrer">FlightAware</a>
+        <a href="https://www.aia.gr/en/traveler/flight-info/rtfi" target="_blank" rel="noopener noreferrer">לוח אתונה</a>
+        <a href="https://www.iaa.gov.il/airports/ben-gurion/flight-board/?flightType=arrivals" target="_blank" rel="noopener noreferrer">לוח נתב״ג</a>
+      </div>
+    </article>
+    <p class="flights-src">הסטטוס החי מלוח הטיסות הרשמי של רשות שדות התעופה (data.gov.il), ומתעדכן בערך כל 15 דקות. אם אין עדיין עדכון, השתמשו בקישורים למעקב חי.</p>
   </div>
   <!--
     Phone sources (verified 28.11.2026):
@@ -1648,6 +1823,9 @@ details.acc-day .card { overflow: visible; }
     measure();
     applyState(state, false);
   });
+  window.addEventListener("athens-drawer-open", function () {
+    applyState("expanded", true);
+  });
   el.addEventListener("transitionend", function (ev) {
     if (ev.propertyName === "height") {
       el.classList.remove("is-animating");
@@ -1991,6 +2169,181 @@ details.acc-day .card { overflow: visible; }
   }
 
   render();
+})();
+
+(function () {
+  var API = "https://data.gov.il/api/3/action/datastore_search?resource_id=e83f763b-b7d7-479e-b172-ae981ddc6de5&limit=40&filters=";
+  var FLIGHTS = [
+    { id: "flight-out", code: "A3929", oper: "A3", num: "929", date: "2026-11-30", dir: "D", loc: "ATH", label: "הלוך" },
+    { id: "flight-ret", code: "A3926", oper: "A3", num: "926", date: "2026-12-03", dir: "A", loc: "ATH", label: "חזור" }
+  ];
+
+  function todayIL() {
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Jerusalem", year: "numeric", month: "2-digit", day: "2-digit"
+    }).format(new Date());
+  }
+  function hhmmNow() {
+    return new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Jerusalem", hour: "2-digit", minute: "2-digit", hour12: false
+    }).format(new Date());
+  }
+  function parseHm(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(s || "");
+    return m ? (m[4] + ":" + m[5]) : "";
+  }
+  function delayMin(sched, est) {
+    var a = Date.parse(sched), b = Date.parse(est);
+    if (isNaN(a) || isNaN(b)) return 0;
+    return Math.round((b - a) / 60000);
+  }
+
+  function applyRow(meta, rec, err) {
+    var row = document.getElementById(meta.id);
+    if (!row) return null;
+    var stat = row.querySelector(".fl-live");
+    var extra = row.querySelector(".fl-extra");
+    var isToday = todayIL() === meta.date;
+    row.classList.toggle("is-today", isToday);
+    row.classList.remove("is-delay");
+    if (err) {
+      stat.textContent = "לא ניתן לעדכן כרגע. השתמשו בקישורים.";
+      stat.setAttribute("data-kind", "unknown");
+      if (extra) extra.textContent = "";
+      return { kind: "unknown", code: meta.code, text: stat.textContent, today: isToday, label: meta.label };
+    }
+    if (!rec) {
+      stat.textContent = "עדיין אין עדכון בלוח נתב״ג";
+      stat.setAttribute("data-kind", "none");
+      if (extra) extra.textContent = "הלוח מתעדכן כמה ימים לפני הטיסה, ואחר כך בערך כל 15 דקות.";
+      return { kind: "none", code: meta.code, text: stat.textContent, today: isToday, label: meta.label };
+    }
+    var stHe = rec.CHRMINH || rec.CHRMINE || "";
+    var dmin = delayMin(rec.CHSTOL, rec.CHPTOL);
+    var parts = [];
+    if (stHe) parts.push(stHe);
+    if (dmin >= 5) parts.push("עיכוב " + dmin + " דק׳");
+    else if (dmin <= -5) parts.push("הקדמה " + Math.abs(dmin) + " דק׳");
+    var pt = parseHm(rec.CHPTOL);
+    if (pt && rec.CHPTOL !== rec.CHSTOL) {
+      parts.push((meta.dir === "D" ? "המראה משוערת " : "נחיתה משוערת ") + pt);
+    }
+    stat.textContent = parts.join(" · ") || "עודכן";
+    var en = String(rec.CHRMINE || "").toUpperCase();
+    var kind = "ok";
+    if (en === "CANCELED" || en === "CANCELLED") kind = "cancel";
+    else if (en === "DELAYED" || dmin >= 15) kind = "delay";
+    else if (dmin >= 5) kind = "delay-mild";
+    else if (en === "DEPARTED" || en === "LANDED" || en === "FINAL") kind = "done";
+    stat.setAttribute("data-kind", kind);
+    if (kind === "delay" || kind === "delay-mild" || kind === "cancel") row.classList.add("is-delay");
+    var bits = [];
+    if (rec.CHCINT) bits.push("דלפקים " + rec.CHCINT);
+    if (rec.CHCKZN) bits.push("אזור " + rec.CHCKZN);
+    bits.push("עודכן בשעה " + hhmmNow());
+    if (extra) extra.textContent = bits.join(" · ");
+    return { kind: kind, code: meta.code, text: stat.textContent, today: isToday, label: meta.label, dmin: dmin };
+  }
+
+  function fetchOne(meta) {
+    var filters = encodeURIComponent(JSON.stringify({ CHOPER: meta.oper, CHFLTN: meta.num }));
+    return fetch(API + filters, { headers: { "Accept": "application/json" } })
+      .then(function (r) {
+        if (!r.ok) throw new Error("http " + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        var recs = (((data || {}).result) || {}).records || [];
+        var rec = null;
+        for (var i = 0; i < recs.length; i++) {
+          var r = recs[i];
+          var stol = String(r.CHSTOL || "");
+          if (stol.indexOf(meta.date) === 0 && r.CHAORD === meta.dir && String(r.CHLOC1 || "") === meta.loc) {
+            rec = r;
+            break;
+          }
+        }
+        return applyRow(meta, rec, false);
+      })
+      .catch(function () {
+        return applyRow(meta, null, true);
+      });
+  }
+
+  function updateGlance(results) {
+    var box = document.getElementById("glance-flight");
+    if (!box) {
+      window.dispatchEvent(new Event("athens-drawer-remeasure"));
+      return;
+    }
+    var pick = null;
+    (results || []).forEach(function (r) {
+      if (!r) return;
+      if (r.kind === "cancel" || r.kind === "delay" || r.kind === "delay-mild") {
+        if (!pick || pick.kind === "ok" || pick.kind === "done" || pick.kind === "none") pick = r;
+      } else if (r.today && r.kind !== "none" && r.kind !== "unknown") {
+        if (!pick) pick = r;
+      }
+    });
+    var numEl = box.querySelector(".gf-num");
+    var statEl = box.querySelector(".gf-stat");
+    if (!pick) {
+      box.hidden = true;
+      box.classList.remove("is-on", "is-delay");
+      if (numEl) numEl.textContent = "";
+      if (statEl) statEl.textContent = "";
+    } else {
+      box.hidden = false;
+      box.classList.add("is-on");
+      box.classList.toggle("is-delay", pick.kind === "delay" || pick.kind === "delay-mild" || pick.kind === "cancel");
+      if (numEl) numEl.textContent = pick.code;
+      if (statEl) statEl.textContent = pick.text;
+      box.setAttribute("aria-label", "טיסת " + pick.label + " " + pick.code + " " + pick.text);
+    }
+    window.dispatchEvent(new Event("athens-drawer-remeasure"));
+  }
+
+  function refresh() {
+    return Promise.all(FLIGHTS.map(fetchOne)).then(updateGlance);
+  }
+
+  function setOpen(open) {
+    var btn = document.querySelector(".docs-flights");
+    var panel = document.getElementById("flights-panel");
+    if (!btn || !panel) return;
+    panel.classList.toggle("is-open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) {
+      var ph = document.getElementById("phones-panel");
+      var pbtn = document.querySelector(".docs-phones");
+      if (ph) ph.classList.remove("is-open");
+      if (pbtn) pbtn.setAttribute("aria-expanded", "false");
+      refresh();
+    }
+    window.dispatchEvent(new Event("athens-drawer-remeasure"));
+  }
+
+  var btn = document.querySelector(".docs-flights");
+  var panel = document.getElementById("flights-panel");
+  if (btn && panel) {
+    btn.addEventListener("click", function () {
+      setOpen(!panel.classList.contains("is-open"));
+    });
+  }
+  var glance = document.getElementById("glance-flight");
+  if (glance) {
+    glance.addEventListener("click", function () {
+      window.dispatchEvent(new Event("athens-drawer-open"));
+      setOpen(true);
+    });
+  }
+  var today = todayIL();
+  if (today === "2026-11-30" || today === "2026-12-03") setOpen(true);
+  refresh();
+  setInterval(refresh, 5 * 60 * 1000);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) refresh();
+  });
 })();
 </script>
 </body>
