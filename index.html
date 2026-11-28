@@ -161,43 +161,124 @@ ol.steps li { margin: 4px 0; }
 }
 
 
+
 @media screen {
   html { -webkit-text-size-adjust: 100%; }
-  body { zoom: 1.35; max-width: 820px; margin: 0 auto; padding: 10px 12px 40px; }
+  body { zoom: 1; max-width: 820px; margin: 0 auto; padding: 0 8px 28px; font-size: 9.5pt; line-height: 1.35; }
   table { display: block; overflow-x: auto; }
   a { word-break: break-word; }
+  .docs-links-page, .jumpbar, .jump-mini { display: none !important; }
+  .banner { margin: 0 0 8px; padding: 8px 10px; border-radius: 8px; }
+  h1 { font-size: 14pt; margin: 0 0 2px; }
+  h2 { font-size: 11.5pt; margin: 0 0 6px; }
+  h3 { font-size: 10pt; margin: 8px 0 4px; }
+  .card { padding: 8px 9px; margin: 0 0 8px; }
+  .hero { height: 110px; margin: 0 0 8px; }
+  .legend { margin: 0 0 8px; padding: 6px 8px; }
+  .zone-pre, .zone-trip { padding: 4px; margin: 0 0 6px; border-width: 1.5px; }
+  .todo label { padding: 8px 4px; min-height: 44px; gap: 8px; }
+  .todo-hint { margin: 4px 0 2px; }
 }
+
 @media screen and (max-width: 600px) {
   .row, .row3 { grid-template-columns: 1fr; }
   .flight { grid-template-columns: 1fr; text-align: center; }
   .slot { grid-template-columns: 48px 1fr; }
 }
 
-.docsbar { position: sticky; top: 0; z-index: 40; background: #0f2a44; color: #fff; padding: 10px 12px 12px; margin: 0 0 12px; border-radius: 0 0 10px 10px; box-shadow: 0 2px 10px rgba(0,0,0,.2); }
-.docsbar .docs-title { color: #fff; font-size: 11pt; margin: 0 0 8px; font-weight: 700; }
-.docsbar .docs-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.docsbar a { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 52px; padding: 10px 8px; border-radius: 10px; background: #fff; color: #0f2a44; font-weight: 700; font-size: 10.5pt; text-decoration: none; line-height: 1.25; -webkit-tap-highlight-color: rgba(255,255,255,.2); }
-.docsbar a.docs-bp { background: #f59e0b; color: #1c1917; grid-column: 1 / -1; min-height: 60px; font-size: 13pt; }
-.docsbar .docs-ofran { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
-.docsbar .docs-ofran a { min-height: 44px; padding: 8px 10px; font-size: 9.5pt; background: #1e4a7a; color: #fff; border: 1px solid #93c5fd; }
-.docsbar .docs-ofran-note { flex: 1 1 100%; font-size: 8.5pt; color: #d6e4f0; line-height: 1.4; }
+.topstick {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  margin: 0 -8px 6px;
+  background: #0f2a44;
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,.22);
+}
+.glance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px 10px;
+  padding: 6px 8px 2px;
+  font-size: 11.5pt;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-align: center;
+  line-height: 1.25;
+}
+.glance .g-seats { color: #fde68a; }
+.docsbar { position: relative; top: auto; z-index: auto; background: transparent; color: #fff; padding: 2px 8px 6px; margin: 0; border-radius: 0; box-shadow: none; }
+.docsbar .docs-title { display: none; }
+.docsbar .docs-btns { display: flex; flex-wrap: wrap; gap: 5px; }
+.docsbar a { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 28px; padding: 4px 6px; border-radius: 7px; background: #fff; color: #0f2a44; font-weight: 700; font-size: 8pt; text-decoration: none; line-height: 1.2; flex: 1 1 30%; -webkit-tap-highlight-color: rgba(255,255,255,.2); }
+.docsbar a.docs-bp { background: #f59e0b; color: #1c1917; flex: 1 1 30%; min-height: 28px; font-size: 8pt; grid-column: auto; }
+.docsbar .docs-ofran { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 5px; align-items: stretch; }
+.docsbar .docs-ofran a { min-height: 24px; padding: 3px 7px; font-size: 7.5pt; background: #1e4a7a; color: #fff; border: 1px solid #93c5fd; flex: 1 1 auto; }
+.docsbar .docs-ofran-note { display: none; }
+
+.warn-top { margin: 0 0 5px; padding: 5px 8px; font-size: 8pt; line-height: 1.3; }
+
+details.acc { border: 1px solid #cbd5e1; border-radius: 7px; margin: 0 0 3px; background: #fff; overflow: hidden; }
+.zone-pre details.acc { border-color: #93c5fd; }
+.zone-trip details.acc { border-color: #fdba74; }
+details.acc > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 6px 10px;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 9.5pt;
+  color: #0f2a44;
+  line-height: 1.25;
+  -webkit-tap-highlight-color: rgba(15, 42, 68, 0.12);
+  user-select: none;
+}
+details.acc > summary::-webkit-details-marker { display: none; }
+details.acc > summary::after { content: "▾"; color: #64748b; font-weight: 500; font-size: 11pt; flex-shrink: 0; }
+details.acc[open] > summary::after { content: "▴"; }
+details.acc[open] > summary { border-bottom: 1px solid #e2e8f0; background: #f8fafc; }
+.zone-pre details.acc > summary { color: #1e3a8a; }
+.zone-trip details.acc > summary { color: #9a3412; }
+.zone-trip details.acc-day > summary { background: #c2410c; color: #fff; }
+.zone-trip details.acc-day[open] > summary { background: #9a3412; color: #fff; border-bottom-color: #7c2d12; }
+.zone-trip details.acc-day > summary::after { color: #fed7aa; }
+details.acc .acc-body { padding: 8px 8px 6px; }
+details.acc .acc-body > .section-title,
+details.acc .acc-body > .dayhead { display: none; }
 
 @media screen and (min-width: 700px) {
-  .docsbar .docs-btns { grid-template-columns: repeat(3, 1fr); }
-  .docsbar a.docs-bp { grid-column: 1 / -1; }
+  .docsbar .docs-btns { flex-wrap: wrap; }
+  .docsbar a, .docsbar a.docs-bp { flex: 1 1 15%; font-size: 9pt; }
 }
+
 .docs-links-page a { color: #0f2a44; font-weight: 600; word-break: break-all; }
+
 @media print {
-  .docsbar { display: none !important; }
-  .docs-links-page { page-break-after: always; break-after: page; }
-}
-@media screen {
-  .jumpbar { position: relative; top: auto; }
+  .docsbar, .topstick, .glance { display: none !important; }
+  .docs-links-page { page-break-after: always; break-after: page; display: block !important; }
+  details.acc { border: 0; margin: 0; background: transparent; overflow: visible; }
+  details.acc > summary { display: none !important; }
+  details.acc .acc-body { padding: 0; display: block !important; }
+  details.acc .acc-body > .section-title,
+  details.acc .acc-body > .dayhead { display: block; }
+  details.acc > *:not(summary) { display: block !important; }
 }
 </style>
 </head>
 <body>
 
+<div class="topstick">
+<div class="glance" role="status">
+  <span class="ltr">A3929</span>
+  <span>30.11 · 05:20</span>
+  <span class="g-seats">מושבים 28A, 28B, 28C</span>
+</div>
 <nav class="docsbar" id="docs-quick" aria-label="מסמכים להצגה">
   <div class="docs-title">מסמכים להצגה — לחצו לפתיחה מיידית</div>
   <div class="docs-btns">
@@ -214,8 +295,13 @@ ol.steps li { margin: 4px 0; }
     <span class="docs-ofran-note">אם ניתן לבצע צ׳ק-אין אונליין להשכרה, הקישור וההנחיות יגיעו במייל ל-<span class="ltr">sanegor@outlook.co.il</span> (נכון ל-28.11 טרם הגיע).</span>
   </div>
 </nav>
+</div>
 
 
+
+<details class="acc acc-about">
+<summary>על המסמך</summary>
+<div class="acc-body">
 <div class="banner">
   <p class="kicker">מסמך סיכום מלא · עודכן ב-28 בנובמבר 2026 · שעון ישראל</p>
   <h1>אתונה, 30 בנובמבר–3 בדצמבר 2026</h1>
@@ -251,14 +337,20 @@ ol.steps li { margin: 4px 0; }
   <div class="item"><span class="swatch swatch-pre"></span> כחול: הנחיות לפני הטיול, עד היציאה ביום שני</div>
   <div class="item"><span class="swatch swatch-trip"></span> כתום: המסלול עצמו, מיום שני 30.11, יציאה מוקדמת והמשך</div>
 </div>
+</div>
+</details>
 <nav class="jumpbar" id="jump-top">
   <a class="jump-pre" href="#pretrip">להנחיות לפני הטיול</a>
   <a class="jump-trip" href="#trip-start">למסלול: יום שני, יציאה מוקדמת</a>
 </nav>
-<div class="warn"><strong>יום חמישי, 3 בדצמבר, צפוף.</strong> צ׳ק-אאוט מהמלון עד 11:00, החזרת הרכב בשדה עד 13:00, מכס טאקס פרי רק אחרי פתיחת דלפקי הצ׳ק-אין של הטיסה (בערך 13:10), וטיסת חזור ב-16:10. בבוקר ההוא לא להוסיף עוד עצירה.</div>
+<div class="warn warn-top"><strong>יום חמישי, 3 בדצמבר, צפוף.</strong> צ׳ק-אאוט מהמלון עד 11:00, החזרת הרכב בשדה עד 13:00, מכס טאקס פרי רק אחרי פתיחת דלפקי הצ׳ק-אין של הטיסה (בערך 13:10), וטיסת חזור ב-16:10. בבוקר ההוא לא להוסיף עוד עצירה.</div>
 
 
-<div class="zone-pre" id="pretrip">
+
+<div class="zone-pre">
+<details class="acc acc-pre" id="pretrip">
+<summary>הנחיות לפני הטיול</summary>
+<div class="acc-body">
 <h2 class="section-title">הנחיות לפני הטיול</h2>
 <div class="card keep">
   <p class="note">החלק הכחול הוא מה שצריך לסדר עד היציאה. המסלול עצמו, בצבע הכתום, מתחיל ביום שני ב-01:00, בקימה וביציאה המוקדמת לנתב״ג. אפשר לקפוץ אליו מהכפתור למעלה.</p>
@@ -271,12 +363,18 @@ ol.steps li { margin: 4px 0; }
     <li class="open" data-task="partner"><label><input type="checkbox"><span class="mark" aria-hidden="true">○</span><span class="todo-text">הפעלת חבילת פרטנר בקו 052-2649161, מ-30.11 ב-00:00.</span></label></li>
     <li class="open" data-task="hotel-checkin"><label><input type="checkbox"><span class="mark" aria-hidden="true">○</span><span class="todo-text">צ׳ק-אין במלון ב-18:00 (נפתח מ-15:00, אין צורך בהודעה על הגעה מאוחרת). טלפון +30 210 325 0100.</span></label></li>
     <li class="open" data-task="documents"><label><input type="checkbox"><span class="mark" aria-hidden="true">○</span><span class="todo-text">להכין דרכונים, שובר רכב, רישיון ישראלי ובינלאומי, וכרטיס אשראי פיזי.</span></label></li>
+    <li class="open" data-task="credit-card-pin"><label><input type="checkbox"><span class="mark" aria-hidden="true">○</span><span class="todo-text">לוודא שכרטיס האשראי הפיזי על שם הנהג בתוקף לפחות 4 חודשים קדימה, ושזוכרים את הקוד הסודי.</span></label></li>
     <li class="open" data-task="baggage"><label><input type="checkbox"><span class="mark" aria-hidden="true">○</span><span class="todo-text">לארוז לפי הכבודה: בהלוך מזוודת 23 ק״ג רק לערן; בחזור שלוש מזוודות, שלושה טרולים ושלושה תיקים.</span></label></li>
     <li class="open" data-task="emergency"><label><input type="checkbox"><span class="mark" aria-hidden="true">○</span><span class="todo-text">לשמור בטלפון את מספרי החירום של AIG וביטוח ישיר.</span></label></li>
     <li class="open" data-task="depart-home"><label><input type="checkbox"><span class="mark" aria-hidden="true">○</span><span class="todo-text">יציאה מהבית ב-02:00 בדיוק, נסיעה של כ-20 דקות, והגעה לנתב״ג טרמינל 3 ב-02:20.</span></label></li>
   </ul>
   <p class="note">בלאק פריידי הרשמי ביוון הוא שישי 27.11, ובשני 30.11 יש Cyber Monday. באאוטלט דיזיינר ימי המבצע נמשכים מ-20 עד 30 בנובמבר, והחנויות פתוחות בימי חול 10:00–21:00. ברשתות אחרות, כולל The Mall Athens והחנויות בפיריאוס, כל רשת קובעת לעצמה, ויכול להיות שההנחות כבר לא יהיו בתוקף ב-30.11. לכן ריכזתי את הקניות ליום שני, ונראה איך מתקדמים משם.</p>
 </div>
+</div>
+</details>
+<details class="acc acc-pre">
+<summary>מבט מהיר</summary>
+<div class="acc-body">
 <h2 class="section-title">מבט מהיר</h2>
 <div class="card keep">
   <table>
@@ -321,7 +419,11 @@ ol.steps li { margin: 4px 0; }
     </tbody>
   </table>
 </div>
-
+</div>
+</details>
+<details class="acc acc-pre">
+<summary>טיסות · איג׳יאן, הזמנה 9LLG2P</summary>
+<div class="acc-body">
 <h2 class="section-title">טיסות · איג׳יאן, הזמנה 9LLG2P</h2>
 <div class="card highlight keep">
   <div class="row3">
@@ -423,7 +525,11 @@ ol.steps li { margin: 4px 0; }
     <li>בחזור לבדוק שעל כרטיס העלייה למטוס רשום Fast Track, לשלושתכם.</li>
   </ol>
 </div>
-
+</div>
+</details>
+<details class="acc acc-pre">
+<summary>מלון · Elia Ermou, הזמנה 64874055</summary>
+<div class="acc-body">
 <h2 class="section-title">מלון · Elia Ermou, הזמנה 64874055</h2>
 <div class="card highlight keep">
   <div class="row3">
@@ -457,7 +563,11 @@ ol.steps li { margin: 4px 0; }
   <p class="note"><strong>ביטול:</strong> ביטול חינם עד 15:00 (שעון המלון) ב-27 בנובמבר 2026. ביטול עד 3 ימים לפני ההגעה — ללא דמי ביטול. ביטול מאוחר יותר או אי-הגעה — חיוב של 100% מעלות הלילה הראשון.</p>
   <p class="note"><strong>צ׳ק-אאוט ב-3.12:</strong> לעזוב את החדר עד 11:00, לקחת את המזוודות והרכב, ולנסוע לשדה להחזרה עד 13:00.</p>
 </div>
-
+</div>
+</details>
+<details class="acc acc-pre">
+<summary>השכרת רכב · אופרן / Avance, הזמנה 35587815</summary>
+<div class="acc-body">
 <h2 class="section-title">השכרת רכב · אופרן / Avance, הזמנה 35587815</h2>
 <div class="card highlight keep">
   <div class="row3">
@@ -481,6 +591,17 @@ ol.steps li { margin: 4px 0; }
     </div>
   </div>
   <p class="note">קשר לאופרן: <a href="https://hwt.io/u/Suve0KDHvek" target="_blank" rel="noopener noreferrer">ווטסאפ לאופרן (בשעות הפעילות)</a> · <a href="https://ofran.co.il/info/car-rental-pick-up" target="_blank" rel="noopener noreferrer">טיפים לאיסוף הרכב</a>. אם ניתן לבצע צ׳ק-אין אונליין להשכרה, הקישור וההנחיות יגיעו במייל ל-<span class="ltr">sanegor@outlook.co.il</span> (נכון ל-28.11 טרם הגיע).</p>
+  <h3>מסמכי חובה לאיסוף הרכב</h3>
+  <p class="note">על כל נהג להציג בתחנת ההשכרה:</p>
+  <ul>
+    <li>רישיון נהיגה ישראלי בתוקף, מפלסטיק, עם תמונה</li>
+    <li>רישיון נהיגה בינלאומי בתוקף</li>
+    <li>שובר ההשכרה מאופרן</li>
+    <li>דרכון ישראלי בתוקף</li>
+    <li>כרטיס אשראי בינלאומי פיזי, על שם הנהג, בתוקף לפחות ל-4 חודשים קדימה, ועם גישה לקוד הסודי</li>
+  </ul>
+  <p class="warn">לא יתקבלו מסמכים חלופיים כמו רישיון זמני מנייר או צילום. לא ניתן להשתמש בכרטיס דביט, באפל פיי או בגוגל פיי.</p>
+  <p class="note">טיפ: כדאי לוודא שחבילת התקשורת (רומינג) כוללת שיחות נכנסות ויוצאות, לצורך קשר עם חברת ההשכרה בעת הצורך.</p>
   <h3>כלול במחיר</h3>
   <p>נהג נוסף ראשון, אגרת נמל, CDW (נזק, עם השתתפות עצמית), TP (גניבה, עם השתתפות עצמית), ק״מ ללא הגבלה, מע״מ, אגרת רישוי, ואופרן פלוס (צוין באישור המייל).</p>
   <p class="value">מחיר ששולם: 434.75 אירו = 1,548.26 ₪ (שער 3.5613) ב-26/10/2026, קבלה 554317, אישור עסקה 0094125. תשלום בכרטיס אשראי, פריסה ל-3 תשלומים. בקבלה מפורטת גם תוספת פריסה של 25.88 ₪ (1.70%; ריבית אפקטיבית שנתית 10.12% לפי נוסח הקבלה). לא צוין במפורש אם ה-1,548.26 ₪ כוללים את התוספת או שהתוספת מעבר לסכום זה.</p>
@@ -496,7 +617,11 @@ ol.steps li { margin: 4px 0; }
     <li>הרכב נשמר עד שעה אחרי מועד האיסוף שבשובר, או עד סגירת התחנה — לפי המוקדם</li>
   </ul>
 </div>
-
+</div>
+</details>
+<details class="acc acc-pre">
+<summary>ביטוח נסיעות · AIG, פוליסה 170286111726</summary>
+<div class="acc-body">
 <h2 class="section-title">ביטוח נסיעות · AIG, פוליסה 170286111726</h2>
 <div class="card highlight keep">
   <div class="row3">
@@ -536,7 +661,11 @@ ol.steps li { margin: 4px 0; }
   <p class="value">מוקד סיוע של IMA בחו״ל, 24/7 בעברית: <span class="ltr nowrap">+972-3-9191155</span> · וואטסאפ: <span class="ltr nowrap">+972-54-9940911</span> · מייל: <span class="ltr">Aig.medical@ima-mc.com</span><br>
   מחלקת תביעות AIG בישראל (08:00–16:00): 03-927-2400 · <span class="ltr">service@aig.co.il</span>. מומלץ להוריד לפני היציאה את אפליקציית AIG SafeTravel.</p>
 </div>
-
+</div>
+</details>
+<details class="acc acc-pre">
+<summary>ביטוח נסיעות · ביטוח ישיר, פוליסה 2004604400</summary>
+<div class="acc-body">
 <h2 class="section-title">ביטוח נסיעות · ביטוח ישיר, פוליסה 2004604400</h2>
 <div class="card keep">
   <div class="row3">
@@ -559,7 +688,11 @@ ol.steps li { margin: 4px 0; }
   <p class="note"><strong>לא נרכשו:</strong> שדרוג התוכנית הבסיסית; כבודה; ביטול נסיעה; קיצור נסיעה; הריון; ספורט חורף; ספורט אתגרי; מחשב נייד וטאבלט; מכשיר סלולר; החזר השתתפות עצמית לרכב שכור בחו״ל; הרחבת מצב רפואי קיים. הפוליסה אינה מכסה מקרה ביטוח הקשור למצב רפואי קיים, אלא אם נרכשה הרחבה לכך — והרחבה כזו לא נרכשה. צורף טופס תשובות לתשאול הרפואי על שם ערן דמרי (הודפס ב-25/11/2026, אסמכתא 147337995).</p>
   <p class="value">מוקד חירום רפואי בעולם: <span class="ltr nowrap">+972-3-5655999</span> · מוקד תביעות: 03-5555545 · טלפון כללי: 03-5555555 · וואטסאפ: 053-555-5555 · אתר: www.555.co.il</p>
 </div>
-
+</div>
+</details>
+<details class="acc acc-pre">
+<summary>חבילת חו״ל · פרטנר, הזמנה TICTAC_45329682</summary>
+<div class="acc-body">
 <h2 class="section-title">חבילת חו״ל · פרטנר, הזמנה TICTAC_45329682</h2>
 <div class="card keep">
   <div class="row3">
@@ -596,7 +729,11 @@ ol.steps li { margin: 4px 0; }
   </ul>
   <p class="note">שירות לקוחות פרטנר: 1-800-800-054 או *5474.</p>
 </div>
-
+</div>
+</details>
+<details class="acc acc-pre">
+<summary>טאקס פרי בשדה אתונה</summary>
+<div class="acc-body">
 <h2 class="section-title">טאקס פרי בשדה אתונה</h2>
 <div class="card keep">
   <ul>
@@ -607,16 +744,24 @@ ol.steps li { margin: 4px 0; }
     <li>משרד המכס בשדה, פתוח 24 שעות: <span class="ltr nowrap">+30 210 3532216</span>.</li>
   </ul>
 </div>
-
+</div>
+</details>
 </div>
 
 <p class="jump-mini"><a class="jump-trip" href="#trip-start">למסלול: יום שני, יציאה מוקדמת</a></p>
 <div class="zone-trip">
+<details class="acc acc-trip">
+<summary>תוכנית הטיול, יום ביום</summary>
+<div class="acc-body">
 <h2 class="section-title">תוכנית הטיול, יום ביום</h2>
 <p class="note">הרשימה «אתונה- ערן יהלי ושילה 2026» כוללת 19 מקומות, כולל שדרת המותגים (רחוב ווקורסטיאו). אגם ווליאגמני ו-Golden Hall הוסרו מהתוכנית. כל הקניות רוכזו ליום שני 30.11, היום האחרון של ימי הבלאק פריידי באאוטלט דיזיינר; מה שלא יסתיים שם עובר להשלמה אופציונלית בימים שאחרי. לכל פריט יש שעה מדויקת וקישור שנפתח באפליקציית Google Maps. שעות הפתיחה נלקחו ב-27.11.2026, ויכולות להשתנות.</p>
 
 <p class="jump-mini"><a class="jump-pre" href="#pretrip">חזרה להנחיות לפני הטיול</a> · <a class="jump-trip" href="#trip-start">לתחילת המסלול, יום שני</a></p>
-
+</div>
+</details>
+<details class="acc acc-trip acc-day" id="trip-start">
+<summary>יום שני, 30 בנובמבר · יציאה מוקדמת ויום קניות</summary>
+<div class="acc-body">
 <h2 class="dayhead" id="trip-start">יום שני, 30 בנובמבר · יציאה מוקדמת ויום קניות</h2>
 <div class="card">
   <p class="note">כאן מתחיל המסלול. זה יום ארוך אחרי קימה ב-01:00. סדר העדיפות: קודם אאוטלט דיזיינר, שבו הבלאק פריידי נמשך עד 30.11, כולל סופר וג׳מבו; אחר כך The Mall Athens בדרך לכיוון העיר; אחר כך פיריאוס, בסדר גאוגרפי לכיוון המרכז: קודם לידל ברנטיס, אחר כך LC Waikiki, ובסוף Factory Outlet ברחוב פיריאוס 76, הקרוב ביותר למרכז. משם נסיעה של כ-20 דקות לאורך רחוב פיריאוס למלון, הגעה ב-18:00. אחרי הצ׳ק-אין הולכים ברגל לזארה ולשדרת המותגים בווקורסטיאו, שפתוחות עד 21:00. אם נגמר הכוח, משלימים ביום שלישי או רביעי. בלאק פריידי הרשמי היה ב-27.11, וב-30.11 יש Cyber Monday; ברשתות מחוץ לאאוטלט ההנחות לא אומתו עד סוף היום.</p>
@@ -643,7 +788,11 @@ ol.steps li { margin: 4px 0; }
   <div class="slot"><div class="when">21:00</div><div><span class="kind">אוכל</span><strong>מאילוס או לוקומדוס, מונסטיראקי</strong> · <a class="map" href="https://www.google.com/maps/search/?api=1&query=Mailo%27s%20Monastiraki&query_place_id=ChIJxTVR2Wi9oRQRNh6Ob0Ov5w0">מפה למאילוס</a> · <a class="map" href="https://www.google.com/maps/search/?api=1&query=Lukumades&query_place_id=ChIJP8W10jy9oRQRRlnPQ7uV2-o">מפה ללוקומדוס</a><div class="note">דקות הליכה מהמלון. מאילוס, הפסטה שסימנת, פתוח 12:00–02:00, דירוג 4.5. לוקומדוס, איאולו 21, פתוח 08:00–01:00, דירוג 4.5.</div></div></div>
 
 </div>
-
+</div>
+</details>
+<details class="acc acc-trip acc-day">
+<summary>יום שלישי, 1 בדצמבר · מדרגות ומזון במרכז</summary>
+<div class="acc-body">
 <h2 class="dayhead">יום שלישי, 1 בדצמבר · מדרגות ומזון במרכז</h2>
 <div class="card">
   <p class="jump-mini"><a class="jump-pre" href="#pretrip">חזרה להנחיות לפני הטיול</a> · <a class="jump-trip" href="#trip-start">לתחילת המסלול, יום שני</a></p>
@@ -661,7 +810,11 @@ ol.steps li { margin: 4px 0; }
   <img class="dayimg" src="assets/mnisikleous.jpg" alt="מדרגות מניסיקלאוס">
   <p class="cap">מדרגות מניסיקלאוס, פלאקה</p>
 </div>
-
+</div>
+</details>
+<details class="acc acc-trip acc-day">
+<summary>יום רביעי, 2 בדצמבר · המשך לפי הצורך</summary>
+<div class="acc-body">
 <h2 class="dayhead">יום רביעי, 2 בדצמבר · המשך לפי הצורך</h2>
 <div class="card">
   <p class="jump-mini"><a class="jump-pre" href="#pretrip">חזרה להנחיות לפני הטיול</a> · <a class="jump-trip" href="#trip-start">לתחילת המסלול, יום שני</a></p>
@@ -673,7 +826,11 @@ ol.steps li { margin: 4px 0; }
   <div class="slot"><div class="when">13:00</div><div><span class="kind">אוכל</span><strong>אוכל במרכז, לפי בחירה</strong> · <a class="map" href="https://www.google.com/maps/search/?api=1&query=Mailo%27s%20Monastiraki&query_place_id=ChIJxTVR2Wi9oRQRNh6Ob0Ov5w0">מפה למאילוס</a><div class="note">אפשר מאילוס, שוק או קינג דיוויד, אם לא ביקרתם בהם אתמול.</div></div></div>
   <div class="slot"><div class="when">17:00</div><div><span class="kind">חופשי</span><strong>אחר הצהריים חופשי</strong> · <a class="map" href="https://www.google.com/maps/search/?api=1&query=Elia%20Ermou%20Athens%20Hotel&query_place_id=ChIJHbtbSDy9oRQRM9LuNvk572w">מפה למלון</a><div class="note">מנוחה במלון או המשך טיול במרכז, בלי עצירה קבועה.</div></div></div>
 </div>
-
+</div>
+</details>
+<details class="acc acc-trip acc-day">
+<summary>יום חמישי, 3 בדצמבר · יציאה</summary>
+<div class="acc-body">
 <h2 class="dayhead">יום חמישי, 3 בדצמבר · יציאה</h2>
 <div class="card">
   <p class="jump-mini"><a class="jump-pre" href="#pretrip">חזרה להנחיות לפני הטיול</a> · <a class="jump-trip" href="#trip-start">לתחילת המסלול, יום שני</a></p>
@@ -690,7 +847,11 @@ ol.steps li { margin: 4px 0; }
   <div class="slot"><div class="when">16:10</div><div><strong>המראה מאתונה, טרמינל 3</strong> · <a class="map" href="https://www.google.com/maps/search/?api=1&query=Athens%20International%20Airport%20Eleftherios%20Venizelos&query_place_id=ChIJYVzn2RqQoRQRqrPuCt8Vsjg">מפה</a><div class="note">טיסת A3926, ComfortFlex, מושבים 9A–9C.</div></div></div>
   <div class="slot"><div class="when">18:10</div><div><span class="kind">הגעה</span><strong>נחיתה בנתב״ג, טרמינל 3</strong> · <a class="map" href="https://www.google.com/maps/search/?api=1&query=Ben%20Gurion%20Airport%20Terminal%203">מפה</a><div class="note">שעון ישראל.</div></div></div>
 </div>
-
+</div>
+</details>
+<details class="acc acc-trip">
+<summary>מוקדי חירום וקשר</summary>
+<div class="acc-body">
 <h2 class="section-title">מוקדי חירום וקשר</h2>
 <div class="card keep">
   <table>
@@ -707,7 +868,11 @@ ol.steps li { margin: 4px 0; }
     </tbody>
   </table>
 </div>
-
+</div>
+</details>
+<details class="acc acc-trip">
+<summary>קבצים שנשמרו</summary>
+<div class="acc-body">
 <h2 class="section-title">קבצים שנשמרו</h2>
 <div class="card keep">
   <table>
@@ -731,7 +896,8 @@ ol.steps li { margin: 4px 0; }
     </tbody>
   </table>
 </div>
-
+</div>
+</details>
 </div>
 <p class="footer">הופק מחדש ב-27 בנובמבר 2026, עם שני צבעים (כחול להנחיות לפני הטיול, כתום למסלול מיום שני), קיצורי דרך פנימיים, וריכוז הקניות ל-30.11. המקורות: תיבת Outlook sanegor@outlook.co.il, שוברים ואישורי הזמנה, מפרט פוליסות, רשימת המפות השמורה, אתר איליה ארמו, אתר ג׳מבו וגוגל מפות. תמונות: האקרופוליס ומדרגות מניסיקלאוס מאת Jakub Hałun, CC BY 4.0. המסמך הוא סיכום לקריאה בלבד; המסמכים המקוריים של הספקים הם הקובעים. שעות, מחירים ותורים יכולים להשתנות. יציאה מהבית ב-02:00 ביום שני, לפי נסיעה של כ-20 דקות לנתב״ג, והגעה לטרמינל 3 ב-02:20. זמני הקניות קוצרו, ובפיריאוס הסדר הוא לידל, אחר כך LC Waikiki, ובסוף Factory Outlet; הגעה למלון ב-18:00, ואחר כך הליכה לזארה ולשדרת המותגים.</p>
 
