@@ -172,17 +172,62 @@ ol.steps li { margin: 4px 0; }
   .flight { grid-template-columns: 1fr; text-align: center; }
   .slot { grid-template-columns: 48px 1fr; }
 }
+
+.docsbar { position: sticky; top: 0; z-index: 40; background: #0f2a44; color: #fff; padding: 10px 12px 12px; margin: 0 0 12px; border-radius: 0 0 10px 10px; box-shadow: 0 2px 10px rgba(0,0,0,.2); }
+.docsbar .docs-title { color: #fff; font-size: 11pt; margin: 0 0 8px; font-weight: 700; }
+.docsbar .docs-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.docsbar a { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 52px; padding: 10px 8px; border-radius: 10px; background: #fff; color: #0f2a44; font-weight: 700; font-size: 10.5pt; text-decoration: none; line-height: 1.25; -webkit-tap-highlight-color: rgba(255,255,255,.2); }
+.docsbar a.docs-bp { background: #f59e0b; color: #1c1917; grid-column: 1 / -1; min-height: 60px; font-size: 13pt; }
+@media screen and (min-width: 700px) {
+  .docsbar .docs-btns { grid-template-columns: repeat(3, 1fr); }
+  .docsbar a.docs-bp { grid-column: 1 / -1; }
+}
+.docs-links-page a { color: #0f2a44; font-weight: 600; word-break: break-all; }
+@media print {
+  .docsbar { display: none !important; }
+  .docs-links-page { page-break-after: always; break-after: page; }
+}
+@media screen {
+  .jumpbar { position: relative; top: auto; }
+}
 </style>
 </head>
 <body>
 
+<nav class="docsbar" id="docs-quick" aria-label="מסמכים להצגה">
+  <div class="docs-title">מסמכים להצגה — לחצו לפתיחה מיידית</div>
+  <div class="docs-btns">
+    <a class="docs-bp" href="https://erandm.github.io/athens-trip-2026-d98cb6b0/docs/k9w3n7q2xm/bp.pdf" target="_blank" rel="noopener noreferrer">כרטיסי עלייה למטוס · 28A–28C</a>
+    <a href="https://erandm.github.io/athens-trip-2026-d98cb6b0/docs/k9w3n7q2xm/eticket.pdf" target="_blank" rel="noopener noreferrer">אישור טיסה / כרטיס אלקטרוני</a>
+    <a href="https://erandm.github.io/athens-trip-2026-d98cb6b0/docs/k9w3n7q2xm/fast-track.pdf" target="_blank" rel="noopener noreferrer">פאסט טראק</a>
+    <a href="https://erandm.github.io/athens-trip-2026-d98cb6b0/docs/k9w3n7q2xm/voucher.pdf" target="_blank" rel="noopener noreferrer">שובר רכב אופרן</a>
+    <a href="https://erandm.github.io/athens-trip-2026-d98cb6b0/docs/k9w3n7q2xm/hotel.pdf" target="_blank" rel="noopener noreferrer">אישור מלון</a>
+    <a href="https://erandm.github.io/athens-trip-2026-d98cb6b0/docs/k9w3n7q2xm/insurance.pdf" target="_blank" rel="noopener noreferrer">ביטוח</a>
+  </div>
+</nav>
+
+
 <div class="banner">
-  <p class="kicker">מסמך סיכום מלא · עודכן ב-27 בנובמבר 2026 · שעון ישראל</p>
+  <p class="kicker">מסמך סיכום מלא · עודכן ב-28 בנובמבר 2026 · שעון ישראל</p>
   <h1>אתונה, 30 בנובמבר–3 בדצמבר 2026</h1>
   <p class="sub">ערן, שילה ויהלי דמרי · טיסות, מלון, רכב, ביטוחים, פרטנר, צ׳ק-אין, טאקס פרי ותוכנית לכל יום לפי הרשימה במפות. הנתונים מאישורי הזמנה, שוברים ומפרט פוליסות. לא הומצא מידע שלא הופיע במסמכים או שנמסר במפורש.</p>
   <div class="meta">
     <div>תיבת הנסיעות: sanegor@outlook.co.il</div>
     <div>הזמנת טיסה <span class="ltr">9LLG2P</span></div>
+
+<div class="card keep docs-links-page">
+  <h2>קישורים למסמכים</h2>
+  <p class="note">לחצו על הקישור כדי לפתוח את הקובץ ישירות. כרטיסי העלייה למטוס להלוך: שילה 28A, יהלי 28B, ערן 28C. הזמנה 9LLG2P.</p>
+  <ul>
+    <li>כרטיסי עלייה למטוס, הלוך A3929:<br><a class="ltr" href="https://erandm.github.io/athens-trip-2026-d98cb6b0/docs/k9w3n7q2xm/bp.pdf">https://erandm.github.io/athens-trip-2026-d98cb6b0/docs/k9w3n7q2xm/bp.pdf</a></li>
+    <li>אישור טיסה / כרטיס אלקטרוני:<br><a class="ltr" href="https://erandm.github.io/athens-trip-2026-d98cb6b0/docs/k9w3n7q2xm/eticket.pdf">https://erandm.github.io/athens-trip-2026-d98cb6b0/docs/k9w3n7q2xm/eticket.pdf</a></li>
+    <li>פאסט טראק לחזור:<br><a class="ltr" href="https://erandm.github.io/athens-trip-2026-d98cb6b0/docs/k9w3n7q2xm/fast-track.pdf">https://erandm.github.io/athens-trip-2026-d98cb6b0/docs/k9w3n7q2xm/fast-track.pdf</a></li>
+    <li>שובר רכב אופרן:<br><a class="ltr" href="https://erandm.github.io/athens-trip-2026-d98cb6b0/docs/k9w3n7q2xm/voucher.pdf">https://erandm.github.io/athens-trip-2026-d98cb6b0/docs/k9w3n7q2xm/voucher.pdf</a></li>
+    <li>אישור מלון אליה ארמו:<br><a class="ltr" href="https://erandm.github.io/athens-trip-2026-d98cb6b0/docs/k9w3n7q2xm/hotel.pdf">https://erandm.github.io/athens-trip-2026-d98cb6b0/docs/k9w3n7q2xm/hotel.pdf</a></li>
+    <li>ביטוח AIG:<br><a class="ltr" href="https://erandm.github.io/athens-trip-2026-d98cb6b0/docs/k9w3n7q2xm/insurance.pdf">https://erandm.github.io/athens-trip-2026-d98cb6b0/docs/k9w3n7q2xm/insurance.pdf</a></li>
+  </ul>
+</div>
+
     <div>הרשימה במפות: אתונה- ערן יהלי ושילה 2026 (19 מקומות)</div>
   </div>
 </div>
@@ -205,12 +250,12 @@ ol.steps li { margin: 4px 0; }
 <h2 class="section-title">הנחיות לפני הטיול</h2>
 <div class="card keep">
   <p class="note">החלק הכחול הוא מה שצריך לסדר עד היציאה. המסלול עצמו, בצבע הכתום, מתחיל ביום שני ב-01:00, בקימה וביציאה המוקדמת לנתב״ג. אפשר לקפוץ אליו מהכפתור למעלה.</p>
-  <p class="note">נכון ל-27 בנובמבר 2026:</p>
+  <p class="note">נכון ל-28 בנובמבר 2026:</p>
   <p class="todo-hint">לחצו על משימה כדי לסמן שהושלמה; הסימון נשמר במכשיר הזה.</p>
   <ul class="todo">
     <li class="done" data-task="fast-track"><label><input type="checkbox" checked><span class="mark" aria-hidden="true">✓</span><span class="todo-text">Fast Track בחזור מאתונה לשלושתכם, €15. נרכש ב-27.11.</span></label></li>
-    <li class="open" data-task="checkin-outbound"><label><input type="checkbox"><span class="mark" aria-hidden="true">○</span><span class="todo-text">צ׳ק-אין מקוון להלוך A3929. נפתח שבת 28.11 ב-05:20.</span></label></li>
-    <li class="open" data-task="seats-outbound"><label><input type="checkbox"><span class="mark" aria-hidden="true">○</span><span class="todo-text">בחירת מושבים בהלוך. עדיין לא נבחרו.</span></label></li>
+    <li class="done" data-task="checkin-outbound"><label><input type="checkbox" checked><span class="mark" aria-hidden="true">✓</span><span class="todo-text">צ׳ק-אין מקוון להלוך A3929. הושלם ב-28.11. כרטיסי עלייה למטוס הופקו.</span></label></li>
+    <li class="done" data-task="seats-outbound"><label><input type="checkbox" checked><span class="mark" aria-hidden="true">✓</span><span class="todo-text">מושבי הלוך: שילה 28A, יהלי 28B, ערן 28C, שורת יציאת חירום, בחינם.</span></label></li>
     <li class="open" data-task="partner"><label><input type="checkbox"><span class="mark" aria-hidden="true">○</span><span class="todo-text">הפעלת חבילת פרטנר בקו 052-2649161, מ-30.11 ב-00:00.</span></label></li>
     <li class="open" data-task="hotel-checkin"><label><input type="checkbox"><span class="mark" aria-hidden="true">○</span><span class="todo-text">צ׳ק-אין במלון ב-18:00 (נפתח מ-15:00, אין צורך בהודעה על הגעה מאוחרת). טלפון +30 210 325 0100.</span></label></li>
     <li class="open" data-task="documents"><label><input type="checkbox"><span class="mark" aria-hidden="true">○</span><span class="todo-text">להכין דרכונים, שובר רכב, רישיון ישראלי ובינלאומי, וכרטיס אשראי פיזי.</span></label></li>
@@ -322,7 +367,7 @@ ol.steps li { margin: 4px 0; }
       <tr>
         <td>Mr Eran Damari<br><span class="note">Miles+Bonus <span class="ltr">A3 192368676</span></span></td>
         <td><span class="ltr nowrap">390-2486991604</span></td>
-        <td>לא נבחר</td>
+        <td><span class="ltr nowrap">28C</span> (יציאת חירום, בחינם)</td>
         <td><span class="ltr nowrap">9A (Up Front)</span></td>
         <td>1 מזוודה בתשלום עד 23 ק״ג<br>EMD <span class="ltr nowrap">390-4092820211</span> · 138.75 ₪</td>
         <td>1 מזוודה חינם עד 23 ק״ג, טרולי עד 8 ק״ג ותיק אישי</td>
@@ -331,7 +376,7 @@ ol.steps li { margin: 4px 0; }
       <tr>
         <td>Mrs Shila Damari</td>
         <td><span class="ltr nowrap">390-2486991605</span></td>
-        <td>לא נבחר</td>
+        <td><span class="ltr nowrap">28A</span> (יציאת חירום, בחינם)</td>
         <td><span class="ltr nowrap">9C (Up Front)</span></td>
         <td>אין מזוודה בטן</td>
         <td>1 מזוודה חינם עד 23 ק״ג, טרולי עד 8 ק״ג ותיק אישי</td>
@@ -340,7 +385,7 @@ ol.steps li { margin: 4px 0; }
       <tr>
         <td>Mr Yahli Damari</td>
         <td><span class="ltr nowrap">390-2486991606</span></td>
-        <td>לא נבחר</td>
+        <td><span class="ltr nowrap">28B</span> (יציאת חירום, בחינם)</td>
         <td><span class="ltr nowrap">9B (Up Front)</span></td>
         <td>אין מזוודה בטן</td>
         <td>1 מזוודה חינם עד 23 ק״ג, טרולי עד 8 ק״ג ותיק אישי</td>
@@ -357,14 +402,12 @@ ol.steps li { margin: 4px 0; }
 <div class="card keep">
   <h2>צ׳ק-אין מקוון</h2>
   <ul>
-    <li><strong>הלוך A3929:</strong> הצ׳ק-אין נפתח בשבת 28.11.2026 בשעה 05:20 שעון ישראל.</li>
-    <li><strong>חזור A3926:</strong> הצ׳ק-אין נפתח ביום שלישי 1.12.2026 בשעה 16:10 שעון אתונה / ישראל.</li>
+    <li><strong>הלוך A3929:</strong> הצ׳ק-אין הושלם ב-28.11.2026. כרטיסי עלייה למטוס הופקו. מושבים: שילה 28A, יהלי 28B, ערן 28C, שורת יציאת חירום, בחינם. עלייה למטוס ב-04:30, מסירת מזוודות עד 04:20, קבוצה 5. <a href="https://erandm.github.io/athens-trip-2026-d98cb6b0/docs/k9w3n7q2xm/bp.pdf" target="_blank" rel="noopener noreferrer">פתיחת כרטיסי העלייה למטוס</a>.</li>
+    <li><strong>חזור A3926:</strong> הצ׳ק-אין נפתח ביום שלישי 1.12.2026 בשעה 16:10 שעון אתונה / ישראל. מושבים 9A–9C.</li>
   </ul>
   <ol class="steps">
-    <li>נכנסים לאתר <span class="ltr">aegeanair.com</span> או לאפליקציית איג׳יאן, ל-My Booking / Check-in.</li>
-    <li>מזינים את קוד ההזמנה <strong class="ltr">9LLG2P</strong> ואת שם המשפחה Damari.</li>
-    <li>אם צריך להוסיף מזוודת בטן לשילה או ליהלי בהלוך — לעשות זאת <strong>לפני</strong> השלמת הצ׳ק-אין.</li>
-    <li>בהלוך עדיין אין מושבים; אפשר לבחור אותם בצ׳ק-אין.</li>
+    <li>כרטיסי העלייה למטוס להלוך זמינים בכפתור בראש העמוד ובקישור הישיר.</li>
+    <li>ביום הטיסה: מסירת מזוודות עד 04:20, עלייה למטוס ב-04:30 מטרמינל 3. מספר השער יופיע על המסכים בשדה.</li>
     <li>בחזור לבדוק שעל כרטיס העלייה למטוס רשום Fast Track, לשלושתכם.</li>
   </ol>
 </div>
@@ -566,8 +609,8 @@ ol.steps li { margin: 4px 0; }
   <p class="note">כאן מתחיל המסלול. זה יום ארוך אחרי קימה ב-01:00. סדר העדיפות: קודם אאוטלט דיזיינר, שבו הבלאק פריידי נמשך עד 30.11, כולל סופר וג׳מבו; אחר כך The Mall Athens בדרך לכיוון העיר; אחר כך פיריאוס, בסדר גאוגרפי לכיוון המרכז: קודם לידל ברנטיס, אחר כך LC Waikiki, ובסוף Factory Outlet ברחוב פיריאוס 76, הקרוב ביותר למרכז. משם נסיעה של כ-20 דקות לאורך רחוב פיריאוס למלון, הגעה ב-18:00. אחרי הצ׳ק-אין הולכים ברגל לזארה ולשדרת המותגים בווקורסטיאו, שפתוחות עד 21:00. אם נגמר הכוח, משלימים ביום שלישי או רביעי. בלאק פריידי הרשמי היה ב-27.11, וב-30.11 יש Cyber Monday; ברשתות מחוץ לאאוטלט ההנחות לא אומתו עד סוף היום.</p>
   <div class="slot"><div class="when">01:00</div><div><span class="kind">בוקר</span><strong>קימה בישראל</strong><div class="note">בשביל טיסת 05:20 מנתב״ג. השעה לפי שעון ישראל, זהה לשעון אתונה.</div></div></div>
   <div class="slot"><div class="when">02:00</div><div><span class="kind">יציאה</span><strong>יציאה מהבית לנתב״ג</strong> · <a class="map" href="https://www.google.com/maps/search/?api=1&query=Ben%20Gurion%20Airport%20Terminal%203">מפה לנתב״ג T3</a><div class="note">נסיעה של כ-20 דקות. יעד: הגעה לטרמינל 3 ב-02:20.</div></div></div>
-  <div class="slot"><div class="when">02:20</div><div><span class="kind">שדה</span><strong>הגעה לנתב״ג, טרמינל 3</strong> · <a class="map" href="https://www.google.com/maps/search/?api=1&query=Ben%20Gurion%20Airport%20Terminal%203">מפה</a><div class="note">צ׳ק-אין מקוון נפתח בשבת 28.11 ב-05:20. כדאי להשלים בלילה שלפני.</div></div></div>
-  <div class="slot"><div class="when">05:20</div><div><strong>המראה מנתב״ג, טרמינל 3</strong> · <a class="map" href="https://www.google.com/maps/search/?api=1&query=Ben%20Gurion%20Airport%20Terminal%203">מפה</a><div class="note">טיסת A3929, תעריף Light.</div></div></div>
+  <div class="slot"><div class="when">02:20</div><div><span class="kind">שדה</span><strong>הגעה לנתב״ג, טרמינל 3</strong> · <a class="map" href="https://www.google.com/maps/search/?api=1&query=Ben%20Gurion%20Airport%20Terminal%203">מפה</a><div class="note">הצ׳ק-אין להלוך הושלם. מסירת מזוודות עד 04:20, עלייה למטוס ב-04:30, קבוצה 5. מושבים 28A–28C.</div></div></div>
+  <div class="slot"><div class="when">05:20</div><div><strong>המראה מנתב״ג, טרמינל 3</strong> · <a class="map" href="https://www.google.com/maps/search/?api=1&query=Ben%20Gurion%20Airport%20Terminal%203">מפה</a><div class="note">טיסת A3929, תעריף Light. מושבים: שילה 28A, יהלי 28B, ערן 28C.</div></div></div>
   <div class="slot"><div class="when">07:30</div><div><span class="kind">הגעה</span><strong>נחיתה בשדה התעופה של אתונה</strong> · <a class="map" href="https://www.google.com/maps/search/?api=1&query=Athens%20International%20Airport%20Eleftherios%20Venizelos&query_place_id=ChIJYVzn2RqQoRQRqrPuCt8Vsjg">מפה</a><div class="note">אלפתריוס וניזלוס, ספאטה.</div></div></div>
   <div class="slot"><div class="when">08:30</div><div><span class="kind">רכב</span><strong>איסוף הרכב ב-Avance</strong> · <a class="map" href="https://www.google.com/maps/search/?api=1&query=Avance%20car%20rental%20Athens%20International%20Airport&query_place_id=ChIJvSWm6KCRoRQRkISXmvIv_HU">מפה</a><div class="note">ליד הטרמינל, Attiki Odos, Spata 190 04, טלפון +30 210 353 3088, פתוח 00:00–23:59. להביא שובר, רישיון ישראלי ובינלאומי, דרכון וכרטיס אשראי פיזי. אישור ספק 8XC1CF. משם נסיעה ישירה לאאוטלט, כ-10 דקות.</div></div></div>
   <div class="slot"><div class="when">09:00</div><div><span class="kind">אוכל</span><strong>קפה או ארוחת בוקר באאוטלט</strong> · <a class="map" href="https://www.google.com/maps/search/?api=1&query=Designer%20Outlet%20Athens&query_place_id=ChIJ9aMV74eaoRQR0nxufQah0ig">מפה</a><div class="note">בתי הקפה ב-Designer Outlet פתוחים מ-09:00, לפי האתר הרשמי. החנויות נפתחות ב-10:00.</div></div></div>
@@ -657,15 +700,16 @@ ol.steps li { margin: 4px 0; }
   <table>
     <thead><tr><th>קובץ</th><th>מה יש בו</th></tr></thead>
     <tbody>
-      <tr><td class="ltr">aegean-9LLG2P-eticket-confirmation-2026-10-25.pdf</td><td>אישור כרטיס אלקטרוני איג׳יאן</td></tr>
+      <tr><td class="ltr"><a href="https://erandm.github.io/athens-trip-2026-d98cb6b0/docs/k9w3n7q2xm/bp.pdf" target="_blank" rel="noopener noreferrer">כרטיסי עלייה למטוס (bp.pdf)</a></td><td>הלוך A3929, שילה 28A, יהלי 28B, ערן 28C</td></tr>
+      <tr><td class="ltr"><a href="https://erandm.github.io/athens-trip-2026-d98cb6b0/docs/k9w3n7q2xm/eticket.pdf" target="_blank" rel="noopener noreferrer">aegean-9LLG2P-eticket-confirmation-2026-10-25.pdf</a></td><td>אישור כרטיס אלקטרוני איג׳יאן</td></tr>
       <tr><td class="ltr">aegean-9LLG2P-booking-confirmation-2026-11-02.pdf</td><td>אישור הזמנה מאוחר (אותם פרטים)</td></tr>
       <tr><td class="ltr">aegean-invoice-APE-X-8770709.pdf</td><td>חשבונית איג׳יאן</td></tr>
-      <tr><td class="ltr">elia-ermou-64874055-confirmation-2026-10-25.pdf</td><td>תמצית אישור מלון שהופקה מהמייל (לא קובץ מקורי של המלון)</td></tr>
-      <tr><td class="ltr">ofran-35587815-voucher-2026-10-26.pdf</td><td>שובר השכרת רכב</td></tr>
+      <tr><td class="ltr"><a href="https://erandm.github.io/athens-trip-2026-d98cb6b0/docs/k9w3n7q2xm/hotel.pdf" target="_blank" rel="noopener noreferrer">elia-ermou-64874055-confirmation-2026-10-25.pdf</a></td><td>תמצית אישור מלון שהופקה מהמייל (לא קובץ מקורי של המלון)</td></tr>
+      <tr><td class="ltr"><a href="https://erandm.github.io/athens-trip-2026-d98cb6b0/docs/k9w3n7q2xm/voucher.pdf" target="_blank" rel="noopener noreferrer">ofran-35587815-voucher-2026-10-26.pdf</a></td><td>שובר השכרת רכב</td></tr>
       <tr><td class="ltr">ofran-35587815-receipt-580582-2026-10-26.pdf</td><td>קבלה אופרן</td></tr>
       <tr><td class="ltr">ofran-greece-tips-and-important-info-2026.pdf</td><td>מידע וטיפים ליוון מאופרן</td></tr>
       <tr><td class="ltr">ofran-peloponnese-or-north-greece-guide.pdf</td><td>מדריך מתנה מאופרן</td></tr>
-      <tr><td class="ltr">aig-policy-170286111726.pdf</td><td>מפרט פוליסת AIG 170286111726 (לערן, שילה ויהלי)</td></tr>
+      <tr><td class="ltr"><a href="https://erandm.github.io/athens-trip-2026-d98cb6b0/docs/k9w3n7q2xm/insurance.pdf" target="_blank" rel="noopener noreferrer">aig-policy-170286111726.pdf</a></td><td>מפרט פוליסת AIG 170286111726 (לערן, שילה ויהלי)</td></tr>
       <tr><td class="ltr">bituach-yashir-policy-specification-P-P-425389328.pdf</td><td>מפרט מורחב לפוליסת ביטוח ישיר 2004604400</td></tr>
       <tr><td class="ltr">bituach-yashir-medical-questionnaire-P-P-425389328.pdf</td><td>תשובות לתשאול הרפואי (ביטוח ישיר)</td></tr>
       <tr><td class="ltr">partner-45329682-hul-packages-2026-11-25.pdf</td><td>סיכום עסקה ותנאי חבילות חו״ל פרטנר TICTAC_45329682</td></tr>
